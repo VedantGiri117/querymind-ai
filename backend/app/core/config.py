@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from pydantic import SecretStr
@@ -9,7 +8,6 @@ BASE_DIR = Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
-
     app_name: str = "QueryMind AI"
     app_env: str = "development"
     app_port: int = 8000
@@ -19,13 +17,15 @@ class Settings(BaseSettings):
     postgres_db: str
     postgres_user: str
     postgres_password: SecretStr
+    postgres_readonly_user: str
+    postgres_readonly_password: SecretStr
 
     gemini_api_key: SecretStr
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_fallback_model: str = "gemini-3.1-flash-lite"
 
     model_config = SettingsConfigDict(
-        env_file=BASE_DIR / ".env",
-        env_file_encoding="utf-8",
-        extra="ignore"
+        env_file=BASE_DIR / ".env", env_file_encoding="utf-8", extra="ignore"
     )
 
     @property
@@ -36,7 +36,18 @@ class Settings(BaseSettings):
             password=self.postgres_password.get_secret_value(),
             host=self.postgres_host,
             port=self.postgres_port,
-            database=self.postgres_db
+            database=self.postgres_db,
+        )
+
+    @property
+    def readonly_database_url(self) -> URL:
+        return URL.create(
+            drivername="postgresql+psycopg",
+            username=self.postgres_readonly_user,
+            password=self.postgres_readonly_password.get_secret_value(),
+            host=self.postgres_host,
+            port=self.postgres_port,
+            database=self.postgres_db,
         )
 
 
