@@ -1,40 +1,24 @@
 
-# QueryMind AI — Development Log
+### Day 1 — Implementation Results
 
-## Day 1 — December 2, 2026
+- Implemented FastAPI backend and Swagger documentation.
+- Configured PostgreSQL and pgvector using Docker Compose.
+- Established SQLAlchemy and Psycopg database connectivity.
+- Implemented database-aware health checks.
+- Verified HTTP 200 and HTTP 503 failure handling.
+- Resolved Ruff import sorting warnings.
+- Designed nine relational tables with eight foreign keys.
+- Generated 47,371 synthetic Indian retail records.
+- Implemented reproducible Python data ingestion.
+- Used atomic transactions and parameterised SQL.
+- Executed the first multi-table business intelligence query.
 
-### Objective
-Configure the development environment, version control,
-backend infrastructure and database.
+### Day 2 Objectives
 
-### Completed
-- Verified macOS ARM64 development environment.
-- Verified Git, Node.js, npm and Homebrew.
-- Verified Docker and Docker Compose.
-- Created isolated Conda environment: querymind.
-- Configured Python 3.11.
-- Created project workspace in VS Code.
-- Initialised local Git repository.
-- Configured .gitignore.
-
-### Architectural Decisions
-- Monorepo architecture.
-- FastAPI for backend REST APIs.
-- PostgreSQL with pgvector for data and vector storage.
-- Docker for local database infrastructure.
-- Host port 5433 to avoid existing PostgreSQL conflicts.
-- Gemini for LLM integration.
-- React and shadcn/ui for the frontend.
-- India-first datasets and multilingual queries.
-
-### Issues Resolved
-- VS Code CLI was not available in PATH.
-- Docker daemon was initially not running.
-- Created Python 3.11 environment to minimise dependency issues.
-
-### Next Tasks
-- Connect GitHub repository.
-- Create backend directory structure.
-- Install backend dependencies.
-- Implement FastAPI health endpoint.
-- Configure PostgreSQL and pgvector.
+- Create a restricted read-only PostgreSQL role.
+- Integrate and test the Google Gemini API.
+- Implement dynamic database schema extraction.
+- Generate PostgreSQL queries from natural language.
+- Implement SQLGlot validation.
+- Execute validated SQL using restricted credentials.
+- Build the first functional POST /query endpoint.
