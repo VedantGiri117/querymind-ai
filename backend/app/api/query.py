@@ -6,6 +6,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.models.query import QueryRequest
 from app.security.sql_validator import SQLValidationError
 from app.services.query_pipeline import run_query
+from app.services.rag_pipeline import run_rag_query
 from app.services.sql_executor import SQLExecutionError
 
 router = APIRouter(tags=["Query Intelligence"])
@@ -35,18 +36,28 @@ def build_answer(result: dict) -> str:
         return f"{label}: {value}"
 
     return (
-        f"The query returned {execution['row_count']} "
-        "rows. See the result table for details."
+        f"The query returned {execution['row_count']} rows. "
+        "See the result table for details."
     )
 
 
 @router.post("/query")
 def query_database(request: QueryRequest) -> dict:
     try:
-        result = run_query(
-            question=request.question,
-            allow_fallback=request.allow_fallback,
-        )
+        if request.mode == "rag":
+            result = run_rag_query(
+                question=request.question,
+                allow_fallback=request.allow_fallback,
+            )
+        else:
+            result = run_query(
+                question=request.question,
+                allow_fallback=request.allow_fallback,
+            )
+
+        result["mode"] = request.mode
+
+        result.setdefault("retrieval", None)
 
         result["answer"] = build_answer(result)
 

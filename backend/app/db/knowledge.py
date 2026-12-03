@@ -1,0 +1,33 @@
+from sqlalchemy import create_engine, text
+
+from app.core.config import settings
+
+knowledge_engine = create_engine(
+    settings.knowledge_database_url,
+    pool_pre_ping=True,
+    pool_size=3,
+    max_overflow=2,
+    pool_timeout=5,
+    connect_args={
+        "connect_timeout": 5,
+    },
+)
+
+
+def check_knowledge_connection() -> dict:
+    with knowledge_engine.connect() as conn:
+        result = conn.execute(
+            text("""
+                SELECT
+                    current_user AS username,
+                    current_database() AS database_name,
+                    current_setting(
+                        'transaction_read_only'
+                    ) AS read_only,
+                    current_setting(
+                        'statement_timeout'
+                    ) AS statement_timeout
+            """)
+        )
+
+        return dict(result.mappings().one())

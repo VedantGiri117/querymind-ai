@@ -459,3 +459,79 @@ Planned metrics include execution-result accuracy, execution success, clarificat
 Developed by [Vedant Giri](https://github.com/VedantGiri117).
 
 Built as a practical exploration of Python backend engineering, relational data systems, generative AI and research-inspired Text-to-SQL architectures.
+
+
+## Retrieval-Augmented Text-to-SQL
+
+QueryMind AI supports two query architectures:
+
+| Feature | Baseline | RAG |
+|---|---|---|
+| Dynamic schema extraction | Yes | Yes |
+| Semantic retrieval | No | Yes |
+| Verified SQL examples | No | Yes |
+| Dynamic few-shot prompting | No | Yes |
+| SQL security validation | Yes | Yes |
+| Read-only execution | Yes | Yes |
+
+### RAG Knowledge Base
+
+The system maintains 38 embedded knowledge documents
+covering database structure, relationships, financial
+business rules, multilingual terminology and verified
+SQL examples.
+
+### Query API
+
+POST /query
+
+```json
+{
+    "question": "FY 2025-26 mein kul bikri kitni hui?",
+    "allow_fallback": false,
+    "mode": "rag"
+}
+```
+
+Supported modes:
+
+- baseline
+- rag
+
+### Build the Knowledge Base
+
+After setting up the retail database, execute:
+
+```bash
+docker compose exec -T postgres psql \
+-U querymind_user -d querymind -v ON_ERROR_STOP=1 \
+< data/seed/003_knowledge_schema.sql
+
+docker compose exec -T postgres psql \
+-U querymind_user -d querymind -v ON_ERROR_STOP=1 \
+< data/seed/004_knowledge_role.sql
+```
+
+Assign the knowledge-reader password using psql and
+configure the corresponding private environment variables.
+
+Verify SQL examples and ingest knowledge:
+
+```bash
+PYTHONPATH=backend python -m app.ingestion.verify_sql_examples
+
+PYTHONPATH=backend python -m app.ingestion.seed_knowledge
+```
+
+### Measured Performance
+
+- Knowledge documents: 38
+- Vector dimensions: 768
+- Initial ingestion: 28.737 seconds
+- Unchanged ingestion: 0.016 seconds
+- Repeated embedding requests: 0
+- English-Hinglish similarity: 0.9467
+- Verified SQL examples: 8/8
+
+See docs/RAG_ARCHITECTURE.md for architectural details,
+measured results and current limitations.

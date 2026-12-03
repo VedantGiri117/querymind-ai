@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, StringConstraints
 
@@ -14,3 +14,5 @@ class QueryRequest(BaseModel):
     ]
 
     allow_fallback: bool = True
+
+    mode: Literal["baseline", "rag"] = "baseline"

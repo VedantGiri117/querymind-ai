@@ -1,0 +1,118 @@
+
+[
+    {
+        "document_key": "example.customer_count",
+        "document_type": "sql_example",
+        "title": "Count registered customers",
+        "content": "How many customers are registered? Count all customer records without joining orders.",
+        "metadata": {
+            "tables": ["retail.customers"],
+            "question": "How many customers are registered?",
+            "sql": "SELECT COUNT(*) AS value FROM retail.customers"
+        }
+    },
+    {
+        "document_key": "example.order_count",
+        "document_type": "sql_example",
+        "title": "Count all orders",
+        "content": "How many orders have been placed? Count all order records regardless of order status.",
+        "metadata": {
+            "tables": ["retail.orders"],
+            "question": "How many orders have been placed?",
+            "sql": "SELECT COUNT(*) AS value FROM retail.orders"
+        }
+    },
+    {
+        "document_key": "example.total_revenue",
+        "document_type": "sql_example",
+        "title": "Calculate recognised revenue",
+        "content": "What is the total recognised sales revenue? Sum payment amounts for completed orders with paid payments.",
+        "metadata": {
+            "tables": [
+                "retail.orders",
+                "retail.payments"
+            ],
+            "question": "What is the total recognised sales revenue?",
+            "sql": "SELECT SUM(p.amount) AS value FROM retail.payments p JOIN retail.orders o ON p.order_id = o.order_id WHERE o.order_status = 'completed' AND p.payment_status = 'paid'"
+        }
+    },
+    {
+        "document_key": "example.top_states",
+        "document_type": "sql_example",
+        "title": "Top five states by revenue",
+        "content": "Which five states generated the highest sales revenue? Join states, cities, customers, orders and payments, then group and rank recognised revenue.",
+        "metadata": {
+            "tables": [
+                "retail.states",
+                "retail.cities",
+                "retail.customers",
+                "retail.orders",
+                "retail.payments"
+            ],
+            "question": "Which five states generated the highest sales revenue?",
+            "sql": "SELECT s.state_name AS label, SUM(p.amount) AS value FROM retail.states s JOIN retail.cities ci ON s.state_id = ci.state_id JOIN retail.customers c ON ci.city_id = c.city_id JOIN retail.orders o ON c.customer_id = o.customer_id JOIN retail.payments p ON o.order_id = p.order_id WHERE o.order_status = 'completed' AND p.payment_status = 'paid' GROUP BY s.state_name ORDER BY value DESC, label ASC LIMIT 5"
+        }
+    },
+    {
+        "document_key": "example.upi_orders",
+        "document_type": "sql_example",
+        "title": "Count completed UPI orders",
+        "content": "How many completed orders were paid using UPI? Join payment methods and filter successful UPI transactions belonging to completed orders.",
+        "metadata": {
+            "tables": [
+                "retail.orders",
+                "retail.payments",
+                "retail.payment_methods"
+            ],
+            "question": "How many completed orders were paid using UPI?",
+            "sql": "SELECT COUNT(o.order_id) AS value FROM retail.orders o JOIN retail.payments p ON o.order_id = p.order_id JOIN retail.payment_methods pm ON p.method_id = pm.method_id WHERE o.order_status = 'completed' AND p.payment_status = 'paid' AND pm.method_name = 'UPI'"
+        }
+    },
+    {
+        "document_key": "example.financial_year",
+        "document_type": "sql_example",
+        "title": "Indian financial-year revenue",
+        "content": "Calculate recognised revenue for financial year 2025-26. The Indian financial year starts on April 1, 2025 and ends on March 31, 2026. Use inclusive start and exclusive end dates.",
+        "metadata": {
+            "tables": [
+                "retail.orders",
+                "retail.payments"
+            ],
+            "question": "What was the recognised revenue in financial year 2025-26?",
+            "sql": "SELECT SUM(p.amount) AS value FROM retail.orders o JOIN retail.payments p ON o.order_id = p.order_id WHERE o.order_status = 'completed' AND p.payment_status = 'paid' AND o.order_date >= '2025-04-01' AND o.order_date < '2026-04-01'"
+        }
+    },
+    {
+        "document_key": "example.category_volume",
+        "document_type": "sql_example",
+        "title": "Top categories by units sold",
+        "content": "Which five product categories sold the most units? Calculate sales volume using the quantity column from order items, including only completed and paid orders.",
+        "metadata": {
+            "tables": [
+                "retail.categories",
+                "retail.products",
+                "retail.order_items",
+                "retail.orders",
+                "retail.payments"
+            ],
+            "question": "Which five product categories sold the most units?",
+            "sql": "SELECT ca.category_name AS label, SUM(oi.quantity) AS value FROM retail.categories ca JOIN retail.products pr ON ca.category_id = pr.category_id JOIN retail.order_items oi ON pr.product_id = oi.product_id JOIN retail.orders o ON oi.order_id = o.order_id JOIN retail.payments p ON o.order_id = p.order_id WHERE o.order_status = 'completed' AND p.payment_status = 'paid' GROUP BY ca.category_name ORDER BY value DESC, label ASC LIMIT 5"
+        }
+    },
+    {
+        "document_key": "example.product_revenue",
+        "document_type": "sql_example",
+        "title": "Top products by discounted revenue",
+        "content": "Which five products generated the highest recognised revenue after discounts? Calculate rounded discounted line amounts from order items instead of summing duplicated order-level payments.",
+        "metadata": {
+            "tables": [
+                "retail.products",
+                "retail.order_items",
+                "retail.orders",
+                "retail.payments"
+            ],
+            "question": "Which five products generated the highest recognised revenue after discounts?",
+            "sql": "SELECT pr.product_name AS label, SUM(ROUND(oi.quantity * oi.unit_price * (1 - oi.discount_pct / 100), 2)) AS value FROM retail.products pr JOIN retail.order_items oi ON pr.product_id = oi.product_id JOIN retail.orders o ON oi.order_id = o.order_id JOIN retail.payments p ON o.order_id = p.order_id WHERE o.order_status = 'completed' AND p.payment_status = 'paid' GROUP BY pr.product_id, pr.product_name ORDER BY value DESC, label ASC LIMIT 5"
+        }
+    }
+]

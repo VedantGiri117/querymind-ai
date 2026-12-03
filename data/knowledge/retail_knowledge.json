@@ -1,0 +1,306 @@
+
+[
+    {
+        "document_key": "table.states",
+        "document_type": "table_description",
+        "title": "Indian states and union territories",
+        "content": "retail.states stores geographical regions. state_id is the primary key. state_name contains the full region name and state_code contains its abbreviation. Both names and codes are unique. Use this table for state-wise business analysis.",
+        "metadata": {
+            "tables": ["retail.states"]
+        }
+    },
+    {
+        "document_key": "table.cities",
+        "document_type": "table_description",
+        "title": "Indian cities",
+        "content": "retail.cities contains city_id, state_id and city_name. Each city belongs to a state or union territory. Use city_name for city-level analysis and state_id to connect cities to states.",
+        "metadata": {
+            "tables": ["retail.cities"]
+        }
+    },
+    {
+        "document_key": "table.customers",
+        "document_type": "table_description",
+        "title": "Registered retail customers",
+        "content": "retail.customers contains customer_id, city_id, customer_name and signup_date. Use customer_id for distinct customer counts, signup_date for registration analysis and city_id for customer geography. Customer names are synthetic.",
+        "metadata": {
+            "tables": ["retail.customers"]
+        }
+    },
+    {
+        "document_key": "table.categories",
+        "document_type": "table_description",
+        "title": "Product categories",
+        "content": "retail.categories contains category_id, category_name and description. It groups products into business categories such as Electronics, Clothing, Groceries and Furniture. Use this table for category-level analysis.",
+        "metadata": {
+            "tables": ["retail.categories"]
+        }
+    },
+    {
+        "document_key": "table.products",
+        "document_type": "table_description",
+        "title": "Retail product catalogue",
+        "content": "retail.products contains product_id, category_id, product_name and price. The price column represents the catalogue price in INR, not necessarily the historical transaction price. Use order_items.unit_price for historical sales calculations.",
+        "metadata": {
+            "tables": ["retail.products"]
+        }
+    },
+    {
+        "document_key": "table.orders",
+        "document_type": "table_description",
+        "title": "Customer orders",
+        "content": "retail.orders contains order_id, customer_id, order_date and order_status. Valid statuses are completed, pending, cancelled and returned. Use order_date for transaction-period analysis and order_id for order counts.",
+        "metadata": {
+            "tables": ["retail.orders"]
+        }
+    },
+    {
+        "document_key": "table.order_items",
+        "document_type": "table_description",
+        "title": "Order line items",
+        "content": "retail.order_items contains item_id, order_id, product_id, quantity, unit_price and discount_pct. Each record describes an individual product line within an order. Use quantity for units sold and discounted line amounts for product-level revenue.",
+        "metadata": {
+            "tables": ["retail.order_items"]
+        }
+    },
+    {
+        "document_key": "table.payments",
+        "document_type": "table_description",
+        "title": "Order payment transactions",
+        "content": "retail.payments contains payment_id, order_id, method_id, amount and payment_status. Each order has one payment record. Valid payment statuses are paid, pending, failed and refunded. Use amount for order-level recognised revenue after applying the correct status filters.",
+        "metadata": {
+            "tables": ["retail.payments"]
+        }
+    },
+    {
+        "document_key": "table.payment_methods",
+        "document_type": "table_description",
+        "title": "Payment method lookup",
+        "content": "retail.payment_methods contains method_id and method_name. Available methods include UPI, Cash on Delivery, Credit Card, Debit Card, Net Banking and Wallet. Join this table to payments when analysing payment methods.",
+        "metadata": {
+            "tables": ["retail.payment_methods"]
+        }
+    },
+    {
+        "document_key": "relationship.states_cities",
+        "document_type": "relationship",
+        "title": "State to city relationship",
+        "content": "Join retail.states.state_id to retail.cities.state_id. One state can contain multiple cities. This relationship supports state-level geographical aggregation.",
+        "metadata": {
+            "tables": ["retail.states", "retail.cities"]
+        }
+    },
+    {
+        "document_key": "relationship.cities_customers",
+        "document_type": "relationship",
+        "title": "City to customer relationship",
+        "content": "Join retail.cities.city_id to retail.customers.city_id. One city can contain multiple customers. Customer location determines geographical attribution.",
+        "metadata": {
+            "tables": ["retail.cities", "retail.customers"]
+        }
+    },
+    {
+        "document_key": "relationship.customers_orders",
+        "document_type": "relationship",
+        "title": "Customer to order relationship",
+        "content": "Join retail.customers.customer_id to retail.orders.customer_id. One customer can place multiple orders. Use COUNT DISTINCT customer_id when counting unique purchasing customers after joining orders.",
+        "metadata": {
+            "tables": ["retail.customers", "retail.orders"]
+        }
+    },
+    {
+        "document_key": "relationship.categories_products",
+        "document_type": "relationship",
+        "title": "Category to product relationship",
+        "content": "Join retail.categories.category_id to retail.products.category_id. One category can contain multiple products. This relationship supports category-level sales and catalogue analysis.",
+        "metadata": {
+            "tables": ["retail.categories", "retail.products"]
+        }
+    },
+    {
+        "document_key": "relationship.orders_items",
+        "document_type": "relationship",
+        "title": "Order to order item relationship",
+        "content": "Join retail.orders.order_id to retail.order_items.order_id. One order can have multiple order items. Joining these tables can duplicate order-level values across product lines.",
+        "metadata": {
+            "tables": ["retail.orders", "retail.order_items"]
+        }
+    },
+    {
+        "document_key": "relationship.products_items",
+        "document_type": "relationship",
+        "title": "Product to order item relationship",
+        "content": "Join retail.products.product_id to retail.order_items.product_id. One product can appear in multiple order items. This relationship supports product-level quantity and revenue calculations.",
+        "metadata": {
+            "tables": ["retail.products", "retail.order_items"]
+        }
+    },
+    {
+        "document_key": "relationship.orders_payments",
+        "document_type": "relationship",
+        "title": "Order to payment relationship",
+        "content": "Join retail.orders.order_id to retail.payments.order_id. The payments order_id column is unique, and the seeded dataset contains one payment per order. Use this relationship for order-level financial calculations.",
+        "metadata": {
+            "tables": ["retail.orders", "retail.payments"]
+        }
+    },
+    {
+        "document_key": "relationship.payments_methods",
+        "document_type": "relationship",
+        "title": "Payment to payment method relationship",
+        "content": "Join retail.payments.method_id to retail.payment_methods.method_id. Multiple payments can use the same payment method. Use method_name to filter payment methods such as UPI.",
+        "metadata": {
+            "tables": ["retail.payments", "retail.payment_methods"]
+        }
+    },
+    {
+        "document_key": "rule.recognised_revenue",
+        "document_type": "business_rule",
+        "title": "Recognised sales revenue",
+        "content": "Recognised revenue includes only orders where order_status equals completed and payment_status equals paid. Sum payments.amount for order-level revenue. Exclude cancelled, pending and returned orders and refunded or failed payments. Monetary values are INR.",
+        "metadata": {
+            "tables": ["retail.orders", "retail.payments"]
+        }
+    },
+    {
+        "document_key": "rule.product_revenue",
+        "document_type": "business_rule",
+        "title": "Product and category sales revenue",
+        "content": "Calculate product-level or category-level revenue by summing ROUND(quantity * unit_price * (1 - discount_pct / 100), 2) from order_items. Include only completed orders with paid payments. Use historical unit_price rather than current catalogue price.",
+        "metadata": {
+            "tables": [
+                "retail.order_items",
+                "retail.orders",
+                "retail.payments",
+                "retail.products",
+                "retail.categories"
+            ]
+        }
+    },
+    {
+        "document_key": "rule.fanout",
+        "document_type": "business_rule",
+        "title": "Prevent duplicate revenue from fan-out joins",
+        "content": "Joining payments to order_items can duplicate payment amounts because one order contains multiple product lines. Do not directly sum duplicated payments.amount after a one-to-many join. Use order-level aggregation for total payments and line-level revenue for product analysis.",
+        "metadata": {
+            "tables": [
+                "retail.orders",
+                "retail.payments",
+                "retail.order_items"
+            ]
+        }
+    },
+    {
+        "document_key": "rule.sales_volume",
+        "document_type": "business_rule",
+        "title": "Sales volume and order counts",
+        "content": "Sales volume means the number of product units sold, calculated using SUM(order_items.quantity) for completed and paid orders. Order count means the number of orders. When joining order_items, use COUNT DISTINCT order_id to avoid counting one order multiple times.",
+        "metadata": {
+            "tables": [
+                "retail.order_items",
+                "retail.orders",
+                "retail.payments"
+            ]
+        }
+    },
+    {
+        "document_key": "rule.average_order_value",
+        "document_type": "business_rule",
+        "title": "Average order value",
+        "content": "Average order value is recognised revenue divided by the number of completed and paid orders. It can be calculated using AVG(payments.amount) when each eligible order appears exactly once.",
+        "metadata": {
+            "tables": ["retail.orders", "retail.payments"]
+        }
+    },
+    {
+        "document_key": "rule.geography",
+        "document_type": "business_rule",
+        "title": "Geographical attribution",
+        "content": "State-wise and city-wise analytics use the registered customer's location, not a delivery address. Follow the join path from states to cities to customers to orders to payments for regional revenue calculations.",
+        "metadata": {
+            "tables": [
+                "retail.states",
+                "retail.cities",
+                "retail.customers",
+                "retail.orders",
+                "retail.payments"
+            ]
+        }
+    },
+    {
+        "document_key": "rule.time_period",
+        "document_type": "business_rule",
+        "title": "Calendar year and Indian financial year",
+        "content": "Use orders.order_date for transaction periods. Calendar years run from January 1 to December 31. Indian financial years run from April 1 to March 31 of the following year. Use inclusive starting dates and exclusive ending dates for period filters.",
+        "metadata": {
+            "tables": ["retail.orders"]
+        }
+    },
+    {
+        "document_key": "rule.dataset_scope",
+        "document_type": "business_rule",
+        "title": "Synthetic dataset scope and limitations",
+        "content": "The dataset contains fictional Indian retail transactions generated within December 1, 2023 to November 30, 2026. All monetary values are INR. GST, delivery addresses, partial payments and real market statistics are not available. Do not present synthetic results as real-world retail data.",
+        "metadata": {
+            "tables": [
+                "retail.orders",
+                "retail.payments",
+                "retail.customers"
+            ]
+        }
+    },
+    {
+        "document_key": "vocab.state_aliases",
+        "document_type": "domain_vocabulary",
+        "title": "Indian state abbreviations",
+        "content": "UP means Uttar Pradesh. DL means Delhi. MH means Maharashtra. KA means Karnataka. TN means Tamil Nadu. TG means Telangana. GJ means Gujarat. RJ means Rajasthan. WB means West Bengal. MP means Madhya Pradesh. BR means Bihar. OD means Odisha. These abbreviations correspond to the synthetic dataset's state_code values.",
+        "metadata": {
+            "tables": ["retail.states"]
+        }
+    },
+    {
+        "document_key": "vocab.hinglish_sales",
+        "document_type": "domain_vocabulary",
+        "title": "Hindi and Hinglish sales terminology",
+        "content": "Bikri means sales. Kul bikri means total sales. Kitni sales hui means how much sales occurred. Kamai may refer to revenue but should not be interpreted as profit without clarification. Sabse zyada means highest or maximum. Sabse kam means lowest or minimum.",
+        "metadata": {
+            "tables": ["retail.orders", "retail.payments"]
+        }
+    },
+    {
+        "document_key": "vocab.payment_aliases",
+        "document_type": "domain_vocabulary",
+        "title": "Indian payment terminology",
+        "content": "UPI means Unified Payments Interface and refers to the UPI payment method, not the state abbreviation UP. COD means Cash on Delivery. Card payment may refer to Credit Card or Debit Card. Online payment is ambiguous unless its included payment methods are specified.",
+        "metadata": {
+            "tables": [
+                "retail.payments",
+                "retail.payment_methods"
+            ]
+        }
+    },
+    {
+        "document_key": "vocab.financial_terms",
+        "document_type": "domain_vocabulary",
+        "title": "Indian financial terminology",
+        "content": "One lakh equals 100000 and one crore equals 10000000. INR represents Indian Rupees. FY means financial year. AOV means average order value. Revenue is not profit because the dataset does not provide product costs or operating expenses.",
+        "metadata": {
+            "tables": ["retail.orders", "retail.payments"]
+        }
+    },
+    {
+        "document_key": "vocab.product_metrics",
+        "document_type": "domain_vocabulary",
+        "title": "Product performance terminology",
+        "content": "Best-selling by volume means highest quantity sold. Highest revenue means largest recognised sales value. Best product without a specified metric is ambiguous. Discount percentage is discount_pct. Product category means the category_name associated with a product.",
+        "metadata": {
+            "tables": [
+                "retail.products",
+                "retail.categories",
+                "retail.order_items",
+                "retail.orders",
+                "retail.payments"
+            ]
+        }
+    }
+]

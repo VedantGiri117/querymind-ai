@@ -24,6 +24,12 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
     gemini_fallback_model: str = "gemini-3.1-flash-lite"
 
+    gemini_embedding_model: str = "gemini-embedding-001"
+    embedding_dimensions: int = 768
+
+    postgres_knowledge_user: str = "querymind_knowledge_reader"
+    postgres_knowledge_password: SecretStr
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env", env_file_encoding="utf-8", extra="ignore"
     )
@@ -48,6 +54,13 @@ class Settings(BaseSettings):
             host=self.postgres_host,
             port=self.postgres_port,
             database=self.postgres_db,
+        )
+
+    @property
+    def knowledge_database_url(self) -> URL:
+        return self.readonly_database_url.set(
+            username=self.postgres_knowledge_user,
+            password=(self.postgres_knowledge_password.get_secret_value()),
         )
 
 

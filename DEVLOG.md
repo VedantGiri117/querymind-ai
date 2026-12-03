@@ -61,3 +61,62 @@
 - Implement semantic retrieval.
 - Introduce RAG-enhanced SQL generation.
 
+
+## Day 3 — Retrieval-Augmented Generation
+
+### Completed Implementation
+
+- Gemini embedding model integration.
+- 768-dimensional normalized embeddings.
+- Cosine similarity and multilingual experiments.
+- PostgreSQL vector knowledge schema.
+- Dedicated read-only knowledge retrieval account.
+- Thirty curated domain knowledge documents.
+- Eight independently verified SQL examples.
+- SHA-256 content hashing.
+- Incremental and resumable knowledge ingestion.
+- PostgreSQL UPSERT-based document management.
+- Persistent vector storage.
+- Category-aware semantic retrieval.
+- Dynamic few-shot prompting.
+- RAG-enhanced structured SQL generation.
+- End-to-end RAG execution pipeline.
+- Baseline and RAG API mode selection.
+
+### Verified Results
+
+- 38 successfully stored knowledge documents.
+- 768 dimensions per embedding.
+- Approximately 114 kB of stored vectors.
+- 8/8 verified SQL examples.
+- First ingestion completed in 28.737 seconds.
+- Unchanged ingestion completed in 0.016 seconds.
+- Zero repeated embedding requests.
+- English-Hinglish cosine similarity: 0.9467.
+- Financial-year revenue and UPI queries matched
+  their reference results.
+- Both query architectures accessible through Swagger.
+
+### Research Observations
+
+The RAG architecture currently uses more context
+than the baseline because retrieved knowledge is
+added to the complete database schema.
+
+Semantic retrieval sometimes misses important
+geographical information in complex questions.
+
+This motivates the implementation of explicit
+entity linking and selective schema linking.
+
+### Day 4 Objectives
+
+- Database entity lookup.
+- Indian entity aliases.
+- Entity linking.
+- Foreign-key relationship graphs.
+- Relevant table selection.
+- Join-path discovery.
+- Selective schema context.
+- Controlled SQL error correction.
+- FLINT-inspired enhanced query pipeline.
