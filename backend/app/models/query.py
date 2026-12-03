@@ -15,4 +15,8 @@ class QueryRequest(BaseModel):
 
     allow_fallback: bool = True
 
-    mode: Literal["baseline", "rag"] = "baseline"
+    mode: Literal[
+        "baseline",
+        "rag",
+        "enhanced",
+    ] = "baseline"

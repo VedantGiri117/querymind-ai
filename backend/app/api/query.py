@@ -5,6 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.models.query import QueryRequest
 from app.security.sql_validator import SQLValidationError
+from app.services.enhanced_pipeline import run_enhanced_query
 from app.services.query_pipeline import run_query
 from app.services.rag_pipeline import run_rag_query
 from app.services.sql_executor import SQLExecutionError
@@ -44,11 +45,18 @@ def build_answer(result: dict) -> str:
 @router.post("/query")
 def query_database(request: QueryRequest) -> dict:
     try:
-        if request.mode == "rag":
+        if request.mode == "enhanced":
+            result = run_enhanced_query(
+                question=request.question,
+                allow_fallback=request.allow_fallback,
+            )
+
+        elif request.mode == "rag":
             result = run_rag_query(
                 question=request.question,
                 allow_fallback=request.allow_fallback,
             )
+
         else:
             result = run_query(
                 question=request.question,
@@ -58,6 +66,9 @@ def query_database(request: QueryRequest) -> dict:
         result["mode"] = request.mode
 
         result.setdefault("retrieval", None)
+        result.setdefault("entity_linking", None)
+        result.setdefault("schema_linking", None)
+        result.setdefault("correction", None)
 
         result["answer"] = build_answer(result)
 

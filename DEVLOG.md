@@ -120,3 +120,73 @@ entity linking and selective schema linking.
 - Selective schema context.
 - Controlled SQL error correction.
 - FLINT-inspired enhanced query pipeline.
+
+
+
+## Day 4 — Advanced FLINT-Inspired Text-to-SQL
+
+### Completed Implementation
+
+- Database entity catalogue.
+- Deterministic multilingual entity resolution.
+- Indian entity aliases and abbreviation handling.
+- Unicode-aware tokenization.
+- Hash-map-based longest-phrase matching.
+- Dynamic foreign-key relationship graphs.
+- BFS shortest join-path discovery.
+- Multi-table join planning.
+- Rule-based analytical intent detection.
+- Selective schema linking.
+- Full-schema fallback for detected uncertainty.
+- Schema-compatible retrieval filtering.
+- Enhanced system prompt construction.
+- SQLSTATE-based error classification.
+- Execution-guided SQL correction.
+- Complete enhanced query pipeline.
+- Three-mode FastAPI integration.
+- Automated regression and integration tests.
+
+### Development Results
+
+- 248 database entities across five types.
+- Nine graph nodes and eight foreign-key edges.
+- 66.67% table reduction for the UP customer query.
+- 74.63% schema character reduction for that query.
+- 88.89% table reduction for global customer count.
+- 28.48% fewer input tokens versus RAG in the
+  UP revenue development experiment.
+- 27.37% fewer total generation tokens versus RAG
+  in the same experiment.
+- Successful recovery from an undefined-column error.
+- 100 automated tests passing, as locally verified.
+- Baseline, RAG and Enhanced modes accessible
+  through the FastAPI interface.
+
+### Research Observations
+
+The enhanced architecture reduces irrelevant
+context for simpler analytical questions.
+
+Complex questions may require the complete schema.
+
+Execution-guided correction successfully repaired
+a deliberately introduced SQL error but cannot
+guarantee semantic correctness.
+
+Overall accuracy and latency improvements must
+be established through held-out evaluation.
+
+### Day 5 Objectives
+
+- React frontend development.
+- TypeScript integration.
+- Tailwind CSS and component library.
+- Dashboard layout.
+- Query interface.
+- Architecture mode selection.
+- Dynamic result tables.
+- Data visualization.
+- Generated SQL viewer.
+- Entity and schema-linking visualizations.
+- Performance metrics dashboard.
+- Frontend and backend integration.
