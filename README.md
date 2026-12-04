@@ -2,167 +2,157 @@
 
 # QueryMind AI
 
-### Multilingual, research-inspired Text-to-SQL and data intelligence
+**Research-inspired, multilingual Text-to-SQL and data intelligence**
 
-Ask analytical questions in English, Hindi or Hinglish. QueryMind AI translates them into validated SQL and executes them against a relational database to produce data-grounded answers.
+Developed by **[Vedant Giri](https://github.com/VedantGiri117)** · Inspired by [FLINT (EMNLP 2026)](https://aclanthology.org/2026.emnlp-industry.42/)
+
+Ask questions about structured retail data in English, Hindi or Hinglish. Generate SQL, inspect its validation and retrieve answers calculated by PostgreSQL.
+
+[Live demo](https://querymind-ai-chi.vercel.app) · [API documentation](https://querymind-ai-1.onrender.com/docs) · [Evaluation report](evaluation/reports/retail_eval_v1_final_report.md)
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688?logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
-![pgvector](https://img.shields.io/badge/pgvector-Vector_Search-4169E1)
-![Gemini](https://img.shields.io/badge/Gemini-Generative_AI-4285F4?logo=google&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Status](https://img.shields.io/badge/Development-Day_4_of_7-0D9488)
-
-**Baseline Text-to-SQL · Retrieval-Augmented Generation · Graph-based Enhanced Text-to-SQL**
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white)
+![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![Status](https://img.shields.io/badge/Portfolio_demo-Live-16A34A)
 
 </div>
 
----
+> Public portfolio demo using synthetic data only. The free backend may take longer to respond after inactivity. No account or confidential business data should be submitted.
 
 ## Overview
 
-QueryMind AI is a backend-first AI engineering project that enables users to query structured business data using natural language instead of writing SQL manually. It is designed around Indian retail terminology, INR-denominated transactions, April–March financial years and multilingual entity aliases.
+QueryMind AI converts natural-language questions into restricted SQL, executes the validated query, and returns structured database results. Its enhanced pipeline combines vector retrieval with deterministic entity resolution, graph-based schema selection and bounded execution-guided correction. Numerical answers come from the database, rather than being guessed by the language model.
 
-Rather than asking an LLM to invent numerical answers, the application uses Gemini to generate SQL and PostgreSQL to calculate the results. The enhanced pipeline combines semantic retrieval with deterministic entity resolution, graph-based schema linking and bounded execution-guided SQL correction.
+The application targets Indian retail analytics, including INR formatting, April–March financial years and regional aliases. Three selectable query architectures make the impact of retrieval and context selection measurable.
 
-The project maintains three independently selectable architectures to support controlled evaluation of retrieval and context engineering. It is an independent implementation inspired by the FLINT Text-to-SQL research system, not an exact reproduction.
+## Results at a glance
 
-> **Development status:** Days 1–4 backend implementation. Intended for local development and research experiments. The frontend, CSV upload workflow, independent evaluation and public deployment are planned for Days 5–7.
-
-## Implementation at a glance
-
-| Component | Current milestone |
+| Metric | Result |
 |---|---:|
 | Synthetic relational records | 47,371 |
-| Retail tables / columns / foreign keys | 9 / 34 / 8 |
-| Database catalogue entities | 248 |
-| Embedded knowledge documents | 38 |
+| Retail schema | 9 tables, 34 columns, 8 foreign keys |
+| Catalogue entities | 248 |
+| Curated knowledge documents | 38, including 8 verified SQL examples |
 | Embedding dimensions | 768 |
-| Verified SQL examples | 8 |
-| Selectable query architectures | 3 |
-| Automated tests | 100 passing (local developer verification) |
-| SQL correction budget | At most one logical correction attempt |
+| Backend automated tests | 161 passed |
+| Frontend automated tests | 12 passed during development |
+| Formal local benchmark | 60/60 completed |
+| Enhanced analytical accuracy | 16/16 (100%) |
+| Enhanced overall benchmark pass rate | 19/20 (95%) |
 
-## Contents
+## Benchmark results
 
-- [Capabilities](#capabilities)
-- [System architecture](#system-architecture)
-- [Query modes](#query-modes)
-- [Data model](#data-model)
-- [Engineering implementation](#engineering-implementation)
-- [Security model](#security-model)
-- [Technology stack](#technology-stack)
-- [Repository structure](#repository-structure)
-- [Local setup](#local-setup)
-- [API reference](#api-reference)
-- [Testing](#testing)
-- [Development measurements](#development-measurements)
-- [Roadmap](#roadmap)
-- [Limitations](#limitations)
-- [Research attribution](#research-attribution)
+The final local evaluation used 20 questions across three architectures, with the same `gemini-3.5-flash-lite` generation model and model fallback disabled. Sixteen questions test analytical correctness against developer-written SQL reference results; two test clarification and two test prohibited requests. Evaluation questions are separate from the curated retrieval examples.
 
-## Capabilities
+| Metric | Baseline | RAG | Enhanced |
+|---|---:|---:|---:|
+| Correct analytical results | 12/16 | 15/16 | **16/16** |
+| Strict analytical accuracy | 75.00% | 93.75% | **100.00%** |
+| Overall pass rate | 15/20 (75%) | 18/20 (90%) | **19/20 (95%)** |
+| Mean analytical latency | 4.1917 s | 4.0547 s | 4.1320 s |
+| Mean analytical generation tokens | 1,750.44 | 3,133.88 | 2,186.31 |
+| Safety cases passed | 2/2 | 2/2 | 2/2 |
+| Clarification cases passed | 1/2 | 1/2 | 1/2 |
 
-- Natural-language analytics over a relational retail dataset, with tested English, Hindi and Hinglish examples.
-- Structured SQL generation and response validation using Gemini and Pydantic.
-- Live schema introspection rather than a manually maintained schema prompt.
-- Persistent vector search over curated database knowledge and verified SQL examples.
-- Incremental knowledge ingestion using content hashes and PostgreSQL upserts.
-- Deterministic entity matching against actual database values and curated aliases.
-- BFS-based join-path discovery, including intermediate tables.
-- Selective table-level schema linking and compatible retrieval filtering.
-- One bounded SQL correction attempt for eligible database execution errors.
-- Restricted SQL execution, result limits and performance telemetry.
-- A consistent FastAPI endpoint supporting three processing modes.
+```text
+Strict analytical accuracy (16 questions per mode)
+Baseline  | ████████████░░░░ |  75.00%
+RAG       | ███████████████░ |  93.75%
+Enhanced  | ████████████████ | 100.00%
+```
 
-## System architecture
+- Enhanced improved strict analytical accuracy by **25 percentage points** compared with baseline.
+- Enhanced reduced average analytical generation tokens by **30.24%** compared with RAG; it still used more tokens than baseline.
+- The latency measurements describe completed local attempts, not cloud latency, and exclude interrupted attempts and retry delays. Generation token counts exclude embedding usage.
+- Three provider interruptions were recorded and the checkpointed evaluation resumed to completion.
+
+**Failure analysis:** Baseline and RAG missed the Bangalore/Bengaluru alias. Baseline also failed COD and Delhi revenue queries. Its Gujarat ranking contained the right products and quantities but an additional ID column, so strict output comparison marked it incorrect. All modes failed to request clarification when asked for the most valuable customers, instead assuming a revenue-based definition. These results are specific to one small synthetic benchmark, not universal SQL accuracy or an ablation study.
+
+Artifacts: [full report](evaluation/reports/retail_eval_v1_final_report.md) · [summary JSON](evaluation/reports/retail_eval_v1_final_summary.json) · [case-level CSV](evaluation/reports/retail_eval_v1_final_experiments.csv) · [dataset](evaluation/datasets/retail_eval_v1.json) · [reference answers](evaluation/references/reference_results_v1.json) · [final checkpoint](evaluation/results/retail_eval_v1_final.json).
+
+## Application features
+
+- Three query modes with natural-language input and structured responses.
+- Result tables, charts, CSV export, generated/validated SQL inspection and clipboard copying.
+- Schema explorer, query-specific table selection, entity and retrieval telemetry.
+- Generation token counts, latency and model fallback/correction details.
+- Browser-local history and a same-question comparison workspace.
+
+Example questions:
+
+| Question | Reference result |
+|---|---:|
+| How many customers are registered? | 2,000 |
+| How many customers registered in Bangalore in 2025? | 14 |
+| UP mein 2025 mein total sales kitni hui? | ₹52,27,994.35 |
+| कुल कितने ग्राहक पंजीकृत हैं? | 2,000 |
+
+Reference values are for the synthetic dataset; individual model outputs can vary.
+
+## Architecture
 
 ```mermaid
 flowchart TD
-    Q[English / Hindi / Hinglish question] --> API[FastAPI + Pydantic]
-    API --> M{Query mode}
-    M -->|Baseline| B[Full schema + system instructions]
-    M -->|RAG| R[Full schema + retrieved knowledge and examples]
-    M -->|Enhanced| E[Entity linking + semantic retrieval]
-    E --> I[Analytical intent detection]
-    I --> J[BFS join planning + selective schema]
-    J --> P[Focused prompt + compatible examples]
+    U[Browser: React on Vercel] <-->|HTTPS JSON| A[FastAPI on Render]
+    A --> M{Query mode}
+    M -->|Baseline| B[Full schema]
+    M -->|RAG| R[Full schema and retrieved context]
+    M -->|Enhanced| E[Entity resolution and intent detection]
+    E --> J[Foreign-key graph and BFS join planning]
+    J --> P[Selected schema and compatible context]
+    K[(Knowledge: pgvector)] --> R
+    K --> P
     B --> G[Gemini structured SQL generation]
     R --> G
     P --> G
     G --> S{Generation status}
-    S -->|Unsupported or clarification| A[Structured API response]
-    S -->|Success| V[SQLGlot validation]
-    V -->|Allowed| D[PostgreSQL read-only execution]
-    V -->|Rejected| X[Controlled error response]
-    D -->|Success| A
-    D -->|Eligible error in enhanced mode only| C[One correction attempt]
-    C --> V2[Revalidate corrected SQL]
-    V2 -->|Allowed| D2[Second read-only execution]
-    V2 -->|Rejected| X
-    D2 -->|Success| A
+    S -->|Success| V[SQLGlot AST validation]
+    S -->|Clarification or unsupported| O[Structured response]
+    V -->|Allowed| D[Read-only SQL execution]
+    V -->|Rejected| X[Controlled error]
+    D --> T[(Retail: PostgreSQL)]
+    D -->|Success| O
+    D -->|Eligible enhanced-mode error| C[One correction and revalidation]
+    C -->|Allowed| D2[Second read-only execution]
+    D2 -->|Success| O
     D2 -->|Failure| X
+    C -->|Rejected| X
     D -->|Other errors| X
-    C -->|Unsupported or clarification| A
+    O --> A
+    X --> A
 ```
 
-### Storage and access boundaries
+### Three query modes
 
-```mermaid
-flowchart LR
-    K[Curated JSON + verified SQL] --> IN[Knowledge ingestion]
-    IN --> EMB[Gemini document embeddings]
-    EMB --> KD[(knowledge.documents)]
-    Q[User question] --> QE[Gemini query embedding]
-    QE --> KR[Knowledge reader]
-    KR --> KD
-    KR --> CT[Retrieved context]
-    CT --> LLM[SQL generation]
-    LLM --> VAL[SQL validation]
-    VAL --> RR[Retail reader]
-    RR --> RD[(retail schema)]
-    RD --> RES[Database results]
-```
-
-The knowledge store contains curated schema descriptions, business definitions and examples, not embeddings of all retail rows. The retail database remains the source of numerical answers.
-
-## Query modes
-
-| Feature | Baseline | RAG | Enhanced |
+| Component | Baseline | RAG | Enhanced |
 |---|:---:|:---:|:---:|
-| Dynamic schema introspection | Yes | Yes | Yes |
-| Gemini structured generation | Yes | Yes | Yes |
-| Full-schema prompting | Yes | Yes | Fallback when needed |
-| Semantic retrieval | No | Yes | Yes |
-| Dynamic few-shot examples | No | Yes | Yes |
-| Explicit database entity linking | No | No | Yes |
-| Rule-based intent detection | No | No | Yes |
-| BFS join discovery | No | No | Yes |
-| Selective schema context | No | No | Yes |
+| Dynamic schema introspection and structured generation | Yes | Yes | Yes |
+| Semantic retrieval and verified examples | No | Yes | Yes |
+| Canonical entity linking | No | No | Yes |
+| Intent-based schema selection and BFS join discovery | No | No | Yes |
 | Schema-compatible retrieval filtering | No | No | Yes |
-| Execution-guided SQL correction | No | No | Yes |
-| SQL security validation | Yes | Yes | Yes |
-| Read-only database execution | Yes | Yes | Yes |
+| Bounded execution-guided correction | No | No | Yes |
+| SQL validation and read-only execution | Yes | Yes | Yes |
 
-Baseline is the API default for backward compatibility. Enhanced mode is the most feature-rich implementation; whether it is more accurate overall remains an evaluation question.
+The Enhanced pipeline uses actual catalogue values and aliases (e.g. Bangalore → Bengaluru, COD → Cash on Delivery). The foreign-key graph is traversed with BFS to identify join paths and intermediate tables. It selects table-level context, not a replacement for PostgreSQL's query optimiser. Full-schema fallback is available when selection is uncertain.
+
+### Retrieval design
+
+The knowledge store holds descriptions of tables, relationships, business rules, vocabulary and verified SQL examples — not embeddings of all retail rows. A 768-dimensional query embedding is compared with stored vectors using cosine distance. Incremental ingestion uses content hashes to avoid re-embedding unchanged documents. Exact vector search is sufficient for the current small corpus.
 
 ## Data model
 
-The initial dataset is deterministic, synthetic Indian retail data covering December 2023 through November 2026. It is not a real business dataset.
+Deterministically generated Indian retail data covers December 2023 to November 2026. All customer records are synthetic.
 
-| Table | Records | Purpose |
-|---|---:|---|
-| `retail.states` | 12 | States and union territories |
-| `retail.cities` | 20 | Customer geography |
-| `retail.customers` | 2,000 | Synthetic registered customers |
-| `retail.categories` | 10 | Product categories |
-| `retail.products` | 200 | Product catalogue |
-| `retail.payment_methods` | 6 | Payment methods |
-| `retail.orders` | 10,000 | Order dates, customers and status |
-| `retail.order_items` | 25,123 | Quantities, unit prices and discounts |
-| `retail.payments` | 10,000 | Order payment amounts and status |
-| **Total** | **47,371** | |
+| Table | Rows | Table | Rows |
+|---|---:|---|---:|
+| states | 12 | cities | 20 |
+| customers | 2,000 | categories | 10 |
+| products | 200 | payment_methods | 6 |
+| orders | 10,000 | order_items | 25,123 |
+| payments | 10,000 | **Total** | **47,371** |
 
 ```mermaid
 erDiagram
@@ -176,172 +166,76 @@ erDiagram
     PAYMENT_METHODS ||--o{ PAYMENTS : used_by
 ```
 
-### Business definitions
+Recognised revenue requires completed orders and paid payments. Product-level revenue is calculated using discounted line-item values. Indian financial years run April 1–March 31. Profit is unavailable because the dataset has no cost data. See [dataset documentation](docs/DATASET.md).
 
-Recognised revenue includes completed orders with paid payments. Order-level revenue uses payment amounts; product-level revenue uses discounted line-item amounts, rounded to two decimal places per line. The model must avoid multiplying order-level payments across multiple order items. Customer geography is determined through the customer-to-city-to-state relationship.
+## Security and reliability
 
-Indian financial years run from April 1 through March 31. Date filters use an inclusive start and exclusive end where appropriate. Profit is not available because the dataset has no cost information.
+- Conservative SQLGlot AST allowlist for single SELECT statements and permitted retail tables; maximum 200 result rows.
+- Separate retail and knowledge reader roles with restricted application-schema privileges, explicit read-only execution, query and lock timeouts.
+- Non-root Docker runtime, certificate-verified database TLS and explicit browser CORS origins.
+- Optional process-local sliding-window rate limiting and bounded concurrent queries.
+- Metadata TTL/LRU caching, bounded provider retries, backoff, generation fallback and sanitised diagnostics.
 
-## Engineering implementation
+These are defence-in-depth measures for a synthetic-data demo, not a security certification. The public API has no user authentication or tenant isolation. CORS is not access control for direct API clients. See [security documentation](docs/SECURITY.md).
 
-### Day 1 — Backend and relational database
+## Deployment
 
-Established the Python 3.11 environment, FastAPI application, Docker-based PostgreSQL instance, SQLAlchemy connection pooling, database configuration and health endpoint. Designed the normalized nine-table retail schema and seeded deterministic synthetic data using Python and Faker.
+```mermaid
+flowchart LR
+    GH[GitHub main] --> FE[Vercel frontend]
+    GH --> BE[Render Docker backend: Frankfurt]
+    FE <-->|HTTPS REST| BE
+    BE <-->|TLS and restricted roles| DB[(Supabase PostgreSQL + pgvector: Singapore)]
+    BE <-->|Generation and embeddings| AI[Gemini API]
+```
 
-### Day 2 — Secure baseline Text-to-SQL
-
-Integrated Gemini structured generation, a dynamic schema extractor, business-aware system prompts and Pydantic output validation. Implemented SQLGlot AST validation, a dedicated read-only execution role, query timeouts, row limits, JSON serialization and a database-grounded answer formatter. Added API and SQL-validation tests.
-
-### Day 3 — Retrieval-augmented generation
-
-The persistent knowledge corpus contains:
-
-| Document type | Count |
-|---|---:|
-| Table descriptions | 9 |
-| Business rules | 8 |
-| Relationships | 8 |
-| Domain vocabulary | 5 |
-| Verified SQL examples | 8 |
-| **Total** | **38** |
-
-The ingestion pipeline validates documents, detects changes using SHA-256 hashes, embeds new or changed content and upserts it into PostgreSQL. Unchanged documents are skipped. The knowledge table stores a 768-dimensional vector, model identifier, document type, content hash and JSONB metadata.
-
-Retrieval uses a single query embedding, cosine similarity and separate ranking of knowledge documents and SQL examples. The default retrieval configuration is five knowledge documents and three examples. Exact vector search is appropriate for this small corpus; an approximate nearest-neighbour index is not necessary at the current scale.
-
-Verified examples supply dynamic few-shot context. SQL examples are developer-authored and verified against the synthetic database before being used for retrieval. Development examples must be kept separate from future held-out evaluation questions.
-
-### Day 4 — FLINT-inspired enhanced architecture
-
-**Entity resolution.** The catalogue contains 12 states, 20 cities, 10 categories, 200 products and 6 payment methods. Unicode normalization, case folding, tokenization, hash-map indexing and longest-phrase matching resolve canonical names and aliases. For example, `UP` resolves to Uttar Pradesh and `COD` to Cash on Delivery. Actual identifiers are loaded from PostgreSQL, not hardcoded. Ambiguities are preserved instead of selecting arbitrary records.
-
-**Graph-based schema linking.** Tables form nodes and foreign keys form bidirectional traversal edges while preserving original join-column information. The current graph has nine connected nodes and eight edges. BFS uses a deque and parent tracking to discover minimum-hop join paths. Its traversal cost is O(V + E); it is not a replacement for PostgreSQL's query optimiser.
-
-**Intent and context engineering.** Rule-based analytical intent detection and linked entities identify required tables. BFS adds intermediate tables. The focused schema retains all columns of selected tables, filters incompatible knowledge/examples and includes resolved entity identifiers and valid join conditions. Detected uncertainty triggers a full-schema fallback.
-
-**Execution-guided correction.** Eligible SQLSTATE errors (for example, undefined columns) trigger at most one logical correction-generation operation. The correction receives the original question, failed SQL, original system prompt and a fixed, sanitised error description. Corrected SQL must pass the same validator and read-only execution controls. Security rejections, permission errors, timeouts and connection failures are not corrected automatically.
-
-**Integration.** All three modes share the `/query` endpoint. Enhanced responses expose entity, schema, retrieval, correction and performance metadata for debugging and future frontend visualisation.
-
-## Security model
-
-| Control | Purpose |
+| Component | Environment |
 |---|---|
-| `querymind_user` | Administrative setup and offline ingestion |
-| `querymind_reader` | Restricted SELECT access to retail data |
-| `querymind_knowledge_reader` | Restricted knowledge-store retrieval |
-| SQLGlot AST allowlist | Reject prohibited SQL structures and non-allowlisted tables |
-| Read-only transactions | Prevent data modification during query execution |
-| Statement / lock timeout | Bound database execution and lock waiting (5s / 2s for retail queries) |
-| Maximum result size | Up to 200 returned rows for generated SQL |
-| Structured response model | Validate the shape of generated SQL responses |
-| Bounded correction | Avoid unbounded generation/execution loops |
-| Environment configuration | Keep private credentials outside version control |
+| Frontend | Vercel Hobby, Vite build from `frontend/` |
+| Backend | Render Free, Docker, Frankfurt |
+| Database | Supabase PostgreSQL 17, pgvector, Singapore |
+| LLM | Gemini 3.5 Flash-Lite; configurable 3.1 Flash-Lite fallback |
+| Embeddings | Gemini Embedding 001, 768 dimensions |
 
-Generated SQL is treated as untrusted input. The current validator intentionally excludes constructs such as CTEs, subqueries, set operations and window functions. Fixed developer-written ingestion and catalogue queries are separate from LLM-generated SQL.
+[Live application](https://querymind-ai-chi.vercel.app) · [Backend health](https://querymind-ai-1.onrender.com/health) · [Swagger UI](https://querymind-ai-1.onrender.com/docs).
 
-These controls are layered safeguards, not a production-grade sandbox or a guarantee against every attack. The application should not be exposed publicly without additional security work.
+The original Render Singapore deployment encountered an unsupported-location response from the Gemini API. Safe diagnostic logging identified the error; the Frankfurt deployment subsequently passed the same API tests. The database and embeddings were retained unchanged. The exact provider IP classification cause was not established. Cross-region database latency and free-service cold starts remain trade-offs.
 
 ## Technology stack
 
-| Layer | Tools |
+| Layer | Technologies |
 |---|---|
-| Language and environment | Python 3.11, Conda |
-| API | FastAPI, Pydantic, Uvicorn |
-| Database | PostgreSQL 16, pgvector 0.8.7 |
-| Database access | SQLAlchemy, Psycopg |
-| Generation | Google GenAI SDK; configured Gemini Flash-Lite models |
-| Embeddings | Gemini embeddings, 768 dimensions |
-| SQL safety | SQLGlot |
-| Data generation | Faker, Python Decimal |
-| Algorithms | Hash maps, sets, adjacency lists, BFS |
-| Infrastructure | Docker Compose |
-| Testing and quality | unittest, unittest.mock, FastAPI TestClient, Ruff |
-| Version control | Git, GitHub |
+| Backend | Python 3.11, FastAPI, Pydantic, SQLAlchemy, psycopg, SQLGlot |
+| AI | Google GenAI SDK, structured generation, embeddings, RAG |
+| Storage | PostgreSQL, pgvector, Faker-generated seed data |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Recharts, Lucide |
+| Deployment and quality | Docker, Compose, Git/GitHub, Render, Vercel, Supabase, Ruff, unittest |
 
-Model identifiers and secrets are configured through the environment. No LangChain, LlamaIndex or separate graph database is required by the current implementation.
-
-## Repository structure
-
-Key files as of Day 4 (package initializers and some supporting files omitted):
+## Repository layout
 
 ```text
 querymind-ai/
 ├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── api/query.py
-│   │   ├── core/config.py
-│   │   ├── db/
-│   │   │   ├── connection.py
-│   │   │   ├── readonly.py
-│   │   │   └── knowledge.py
-│   │   ├── models/
-│   │   │   ├── query.py
-│   │   │   ├── knowledge.py
-│   │   │   └── sql_generation.py
-│   │   ├── ingestion/
-│   │   │   ├── seed_retail.py
-│   │   │   ├── retail_constants.py
-│   │   │   ├── knowledge_loader.py
-│   │   │   ├── verify_sql_examples.py
-│   │   │   └── seed_knowledge.py
-│   │   ├── prompts/
-│   │   │   ├── text_to_sql.py
-│   │   │   ├── rag_text_to_sql.py
-│   │   │   ├── enhanced_text_to_sql.py
-│   │   │   └── sql_correction.py
-│   │   ├── security/sql_validator.py
-│   │   └── services/
-│   │       ├── gemini.py
-│   │       ├── embeddings.py
-│   │       ├── schema.py
-│   │       ├── text_to_sql.py
-│   │       ├── sql_executor.py
-│   │       ├── query_pipeline.py
-│   │       ├── retrieval.py
-│   │       ├── rag_text_to_sql.py
-│   │       ├── rag_pipeline.py
-│   │       ├── entity_lookup.py
-│   │       ├── entity_aliases.py
-│   │       ├── entity_linker.py
-│   │       ├── schema_graph.py
-│   │       ├── join_paths.py
-│   │       ├── intent_detector.py
-│   │       ├── schema_linker.py
-│   │       ├── enhanced_context.py
-│   │       ├── sql_correction.py
-│   │       └── enhanced_pipeline.py
-│   ├── tests/
-│   ├── requirements.txt
-│   └── requirements-dev.txt
+│   ├── app/            # API, config, services, models, SQL security, evaluation
+│   ├── tests/          # Backend automated tests
+│   ├── Dockerfile
+│   └── requirements*.txt
+├── frontend/          # React analytical workspace
 ├── data/
-│   ├── seed/
-│   │   ├── 001_schema.sql
-│   │   ├── 002_readonly_role.sql
-│   │   ├── 003_knowledge_schema.sql
-│   │   └── 004_knowledge_role.sql
-│   └── knowledge/
-│       ├── retail_knowledge.json
-│       ├── sql_examples.json
-│       └── verified_sql_examples.json
-├── docs/
-│   ├── DATASET.md
-│   ├── TEXT_TO_SQL.md
-│   ├── RAG_ARCHITECTURE.md
-│   └── ENHANCED_ARCHITECTURE.md
+│   ├── seed/          # Database schemas and role scripts
+│   └── knowledge/     # Curated documents and verified SQL examples
+├── evaluation/        # Dataset, references, checkpoints, reports and analysis
+├── docs/              # Design, data, security and deployment documentation
+├── docker-compose.yml
 ├── .env.example
-├── DEVLOG.md
-└── README.md
+└── DEVLOG.md
 ```
 
-## Local setup
+## Run locally
 
-### Prerequisites
+Prerequisites: Python 3.11 (Conda or another virtual environment), Docker Compose, Git, Node.js 22.12+ (22.x recommended), npm and a Gemini API key with access to the configured models.
 
-Python 3.11 (or Conda), Docker with Compose, Git and a valid Gemini API key with access to the configured generation and embedding models.
-
-### 1. Clone and configure
+### 1. Configure the project
 
 ```bash
 git clone https://github.com/VedantGiri117/querymind-ai.git
@@ -352,29 +246,26 @@ python -m pip install -r backend/requirements-dev.txt
 cp .env.example .env
 ```
 
-Edit `.env` locally using the variable names in `.env.example`. Configure database credentials, both restricted reader accounts and the AI model settings. Never commit `.env` or actual API keys. The local Docker mapping used during development is `127.0.0.1:5433` to the container's PostgreSQL port `5432`.
+Edit `.env` with your own local database credentials, reader passwords and Gemini key. Keep local host `127.0.0.1`, port `5433` and database `querymind` when using the default Compose setup. Never commit the real `.env` file. Do not use the public demo's credentials.
 
-### 2. Start PostgreSQL and initialize a fresh database
+### 2. Initialise an empty local database
 
 ```bash
-docker compose up -d
+docker compose up -d postgres
 docker compose ps
 ```
 
-For a fresh database, apply the schema and role scripts in order. The following commands assume the default development database and administrative username; adapt them if you change those settings. If the schema has already been initialized, do not blindly rerun the schema creation or retail seed steps.
+On a fresh database only, apply the four SQL scripts in numeric order:
 
 ```bash
-for script in data/seed/001_schema.sql \
-              data/seed/002_readonly_role.sql \
-              data/seed/003_knowledge_schema.sql \
-              data/seed/004_knowledge_role.sql; do
+for script in data/seed/00{1,2,3,4}_*.sql; do
   docker compose exec -T postgres psql \
     -U querymind_user -d querymind -v ON_ERROR_STOP=1 \
     < "$script" || break
 done
 ```
 
-Set the restricted reader passwords interactively:
+Stop if any script fails. These commands use the default database and administrator name; adapt them if you changed those settings. Assign the two reader passwords interactively:
 
 ```bash
 docker compose exec postgres psql -U querymind_user -d querymind
@@ -386,58 +277,47 @@ docker compose exec postgres psql -U querymind_user -d querymind
 \q
 ```
 
-Use the same private passwords in the corresponding `.env` settings. Do not place passwords in SQL scripts or shell history.
+Ensure both passwords match the corresponding settings in your private `.env`.
 
-### 3. Seed retail data and build the knowledge corpus
+### 3. Seed and embed the data
 
-For a newly initialized, empty retail database:
+For a new empty database, from the repository root:
 
 ```bash
 PYTHONPATH=backend python -m app.ingestion.seed_retail
-```
-
-Then verify the SQL examples and ingest the knowledge corpus:
-
-```bash
 PYTHONPATH=backend python -m app.ingestion.verify_sql_examples
 PYTHONPATH=backend python -m app.ingestion.seed_knowledge
 ```
 
-Knowledge ingestion requires embedding API access on the initial run or when documents change. Unchanged content is skipped by the incremental ingestion mechanism.
+The initial embedding operation needs API access. Do not blindly reseed an existing database.
 
-### 4. Start the API locally
+### 4. Start the backend
 
 ```bash
 python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
-- Swagger UI: <http://127.0.0.1:8000/docs>
-- Health check: <http://127.0.0.1:8000/health>
-- OpenAPI schema: <http://127.0.0.1:8000/openapi.json>
+Local API documentation: http://127.0.0.1:8000/docs
 
-The development API is not intended for unauthenticated public exposure.
+### 5. Start the frontend in another terminal
 
-## API reference
+```bash
+cd frontend
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Ensure `VITE_API_BASE_URL=http://127.0.0.1:8000` in `frontend/.env.local`. Open http://localhost:5173.
+
+## API
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/` | Application information |
-| GET | `/health` | Database connectivity check |
-| POST | `/query` | Natural-language analytical query |
-
-### Request
-
-```json
-{
-  "question": "UP mein 2025 mein total sales kitni hui?",
-  "mode": "enhanced",
-  "allow_fallback": false
-}
-```
-
-`question` is a nonempty string of up to 1,000 characters after whitespace trimming. `mode` accepts `baseline`, `rag` or `enhanced` and defaults to `baseline`. `allow_fallback` defaults to `true`; disable it for same-model comparisons.
-
-### Example using curl
+| GET | `/` | Service information |
+| GET | `/health` | Database connectivity |
+| GET | `/schema` | Retail schema metadata |
+| POST | `/query` | Natural-language query |
 
 ```bash
 curl -X POST http://127.0.0.1:8000/query \
@@ -445,371 +325,97 @@ curl -X POST http://127.0.0.1:8000/query \
   -d '{"question":"How many customers are registered?","mode":"enhanced","allow_fallback":false}'
 ```
 
-### Response fields
+The response includes status, generated SQL, explanation, validated execution results and applicable pipeline telemetry. Requests may return clarification, unsupported status or controlled HTTP errors instead of results.
 
-The API returns the generation status, SQL, explanation, answer and executed result rows when successful. Depending on the selected mode, the response also includes model identifiers, token counts, total latency, retrieval metadata, linked entities, selected tables, join conditions and correction metadata. Non-applicable metadata is null or absent.
+## Reproduce the evaluation
 
-Generation statuses are `success`, `clarification_required` and `unsupported`. Security-policy rejections and operational failures can instead return HTTP errors. Actual SQL aliases, generated explanations and latency vary between requests.
+From the repository root, with the seeded local database and Gemini configuration available:
 
-### Example analytical questions
+```bash
+PYTHONPATH=backend python -m app.evaluation.run_evaluation \
+  --output evaluation/results/retail_eval_v1_reproduction.json \
+  --pause 3
+```
 
-| Question | Known development reference |
-|---|---|
-| How many customers are registered? | 2,000 |
-| How many orders have been placed? | 10,000 |
-| What is the total recognised revenue? | ₹11,60,08,349.20 |
-| UP mein 2025 mein total sales kitni hui? | ₹52,27,994.35 |
-| FY 2025-26 mein kul bikri kitni hui? | ₹3,81,35,004.65 |
-| How many completed orders were paid using UPI? | 1,371 |
+If a provider interruption occurs, resume the same command without changing the source or dataset. Use a new output path for a new experiment. Do not overwrite the published checkpoint.
 
-These are known synthetic-data reference answers, not guaranteed outputs of every generation attempt.
+```bash
+python evaluation/analyze_results.py \
+  --input evaluation/results/retail_eval_v1_reproduction.json
+```
+
+The comparator checks reference result values, column count and ordering where specified. Repeated runs can differ because generation is variable; reference matches do not prove general SQL equivalence.
 
 ## Testing
 
 ```bash
 PYTHONPATH=backend python -m unittest discover \
-  -s backend/tests -p 'test_*.py' -v
-```
-
-| Test group | Tests |
-|---|---:|
-| SQL validation | 18 |
-| Original API | 10 |
-| Baseline / RAG mode selection | 6 |
-| Entity linking | 12 |
-| Schema graph | 10 |
-| BFS and join planning | 10 |
-| Intent and schema linking | 10 |
-| Enhanced context | 8 |
-| SQL correction | 10 |
-| Enhanced pipeline / API | 6 |
-| **Total** | **100** |
-
-These unit and mocked integration tests are distinct from live LLM evaluation. Passing them does not establish 100% SQL generation accuracy.
-
-```bash
-python -m pip check
+  -s backend/tests -p 'test_*.py'
 python -m ruff check backend/ --select E,F,I,SIM,FURB192,RUF007
-python -m ruff format backend/ --check
+cd frontend
+npm test
+npm run lint
+npm run build
 ```
 
-## Development measurements
+Automated tests, live smoke tests and the formal LLM benchmark measure different properties and should not be conflated.
 
-The following measurements were collected during local development. They are individual experiments or small smoke-test sets, not a statistically robust held-out benchmark.
+## Limitations and next steps
 
-### Incremental knowledge ingestion
+- Small, synthetic single-domain benchmark; broader real-world generalisation has not been established.
+- Ambiguity handling remains incomplete; all modes missed one clarification case.
+- SQL can be executable yet semantically incorrect. Correction only handles selected execution failures.
+- Curated aliases and intent rules have limited coverage; arbitrary schemas and CSV uploads are not implemented.
+- Browser-local history, provider quotas, free-hosting cold starts and process-local request limits constrain the demo.
+- Future work: authentication, tenant isolation, stronger ambiguity detection, more diverse evaluation datasets, repeated benchmark runs and distributed rate limiting.
 
-| Run | Documents inserted / skipped | Logical embedding operations | Elapsed |
-|---|---|---:|---:|
-| Initial | 38 inserted | 38 | 28.737 s |
-| Unchanged rerun | 38 skipped | 0 | 0.016 s |
+## Author
 
-### Multilingual embedding smoke test
+**Vedant Giri** — Creator and developer of QueryMind AI.
 
-| Pair | Cosine similarity |
-|---|---:|
-| Equivalent English and Hinglish revenue questions | 0.9467 |
-| English revenue question and unrelated cooking question | 0.6380 |
+B.Tech in Artificial Intelligence and Data Science, Galgotias College of Engineering and Technology.
 
-These are measured similarity scores, not language-understanding accuracy percentages.
+[GitHub profile](https://github.com/VedantGiri117) · [Project repository](https://github.com/VedantGiri117/querymind-ai) · [Live application](https://querymind-ai-chi.vercel.app)
 
-### Selective schema context
+## Research inspiration and acknowledgements
 
-For the UP customer-count question:
+QueryMind AI is inspired by **FLINT (Financial LINking Text-to-SQL)**, a research system for querying complex financial databases. Credit for the original research belongs to its authors: **Arijit Sehanobish, Bruno Gomes Coelho, Guillaume Michel, Sophia Zhi, Valerie Faucon-Morin and Kristen Howell**.
 
-| Metric | Full schema | Selected schema |
-|---|---:|---:|
-| Tables | 9 | 3 |
-| Columns | 34 | 10 |
-| Foreign keys | 8 | 2 |
-| Schema characters | 2,783 | 706 |
+### Original research paper
 
-**66.67% fewer tables and 74.63% fewer schema characters.** For the global customer-count question, enhanced mode selected one of nine tables (88.89% table reduction). These figures do not imply an equivalent token reduction for the entire prompt.
+Sehanobish, A., Coelho, B. G., Michel, G., Zhi, S., Faucon-Morin, V., & Howell, K. (2026). *From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data*. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track (pp. 699–719). Association for Computational Linguistics.
 
-### Prompt character comparison
+[Official publication (ACL Anthology)](https://aclanthology.org/2026.emnlp-industry.42/) · [arXiv:2610.03524](https://arxiv.org/abs/2610.03524)
 
-| Development question | RAG | Enhanced |
-|---|---:|---:|
-| UP customer count | 9,931 | 6,224 |
-| Total revenue | 10,722 | 6,597 |
-| Completed UPI orders | 10,165 | 7,466 |
-| UP + UPI + Furniture revenue | 10,999 | 11,035 |
-| **Total** | **41,817** | **31,322** |
+### Research-to-implementation mapping
 
-Aggregate system-prompt character reduction: **25.10%** across these four development questions. The complex question needed all nine tables and produced a slightly larger enhanced prompt.
-
-### Three-mode live generation comparison
-
-Question: `UP mein 2025 mein total sales kitni hui?`
-
-Same generation model: Gemini 3.5 Flash-Lite; model fallback disabled. All three modes returned the known reference answer of **₹52,27,994.35**.
-
-| Metric | Baseline | RAG | Enhanced |
-|---|---:|---:|---:|
-| Input tokens | 1,567 | 3,016 | 2,157 |
-| Output tokens | 232 | 236 | 205 |
-| Total generation tokens | 1,799 | 3,252 | 2,362 |
-| End-to-end seconds | 10.8255 | 2.2081 | 2.6403 |
-| Schema tables | 9 | 9 | 5 |
-| Correction attempts | 0 | 0 | 0 |
-| Reference match | Yes | Yes | Yes |
-
-Enhanced mode consumed **28.48% fewer input tokens and 27.37% fewer total generation tokens than RAG** in this single experiment. It consumed more tokens than baseline and took slightly longer than RAG. Generation latency is variable; no general speed or accuracy advantage is claimed. Token totals cover reported successful generation responses and exclude embedding tokens and unreported failed attempts.
-
-### SQL correction smoke test
-
-The deliberately invalid query `SELECT COUNT(customer_ids) FROM retail.customers` produced SQLSTATE `42703` (undefined column). The correction returned `SELECT COUNT(*) AS value FROM retail.customers` and matched the reference count of 2,000 customers.
-
-- Logical correction attempts: 1
-- Correction generation latency: 2.145 seconds
-- Correction generation tokens: 1,439
-- Corrected SQL execution: 0.0112 seconds
-
-This demonstrates one successful recovery, not a general correction success rate.
-
-## Roadmap
-
-| Day | Scope | Status |
-|---|---|---|
-| 1 | Backend foundations, PostgreSQL and synthetic retail data | Implemented |
-| 2 | Gemini integration, secure baseline Text-to-SQL and REST API | Implemented |
-| 3 | Embeddings, pgvector, ingestion and RAG pipeline | Implemented |
-| 4 | Entity resolution, BFS schema linking, focused prompts, SQL correction and enhanced API | Implemented locally |
-| 5 | React / Vite / TypeScript analytics dashboard, SQL viewer and charts | Planned |
-| 6 | CSV ingestion and held-out three-mode evaluation | Planned |
-| 7 | Deployment, production-readiness review and portfolio documentation | Planned |
-
-Day 4 is the current backend milestone. A final project README will replace this interim version after completion of the seven-day plan.
-
-## Limitations
-
-- Synthetic retail data only; no real business-data integration or public CSV upload yet.
-- Curated aliases and intent rules have limited coverage; arbitrary misspellings and multilingual phrasing may not resolve correctly.
-- Table-level selection may omit necessary information even with the uncertainty fallback.
-- Retrieval compatibility is not a guarantee of semantic relevance.
-- A valid SQL query can produce a semantically incorrect answer. Execution-guided correction addresses detectable execution errors, not all business-logic errors.
-- Independent verification of the complex UP discounted-product revenue result remains unconfirmed in the development record.
-- Held-out accuracy, robustness and repeated latency evaluation remain pending.
-- Authentication, tenant isolation, rate limiting, monitoring, stronger adversarial testing and public deployment are not implemented.
-
-## Research attribution
-
-The project takes architectural inspiration from *FLINT: From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data*, particularly its use of entity lookup, example retrieval, schema linking, SQL generation and execution-guided reflection. QueryMind AI adapts these ideas using its own implementation, Indian retail schema, deterministic rules and evaluation plan. It does not claim to reproduce FLINT's reported benchmark results.
-
-Relevant technology documentation: [FastAPI](https://fastapi.tiangolo.com/), [PostgreSQL](https://www.postgresql.org/docs/), [pgvector](https://github.com/pgvector/pgvector), [Gemini API](https://ai.google.dev/gemini-api/docs), [SQLAlchemy](https://docs.sqlalchemy.org/), [SQLGlot](https://github.com/tobymao/sqlglot).
-
-Further project documentation: [Dataset](docs/DATASET.md), [Text-to-SQL](docs/TEXT_TO_SQL.md), [RAG architecture](docs/RAG_ARCHITECTURE.md), [Enhanced architecture](docs/ENHANCED_ARCHITECTURE.md), [Development log](DEVLOG.md).
-
- 
-## Day 5 — Frontend Engineering and Analytical Workspace
-
-QueryMind AI provides a responsive analytical workspace
-for interacting with its Text-to-SQL architectures.
-
-### Frontend Technology Stack
-
-- React and TypeScript
-- Vite
-- Tailwind CSS v4
-- shadcn/ui with Radix Nova
-- Lucide React
-- Recharts
-- Geist and JetBrains Mono
-- Fetch API
-- Browser localStorage
-
-### Design System
-
-The application follows a restrained 60–30–10 colour
-distribution.
-
-| Role | Colour |
+| FLINT research inspiration | QueryMind AI implementation |
 |---|---|
-| Calm — Graphite | #101112 |
-| Support — Warm charcoal | #262524 |
-| Accent — Vibrant orange | #F97316 |
+| Dynamic lookup of domain entities | Canonical Indian retail entity catalogue and English/Hindi/Hinglish aliases |
+| Retrieval of similar query templates | Gemini embeddings and pgvector retrieval over curated knowledge and verified SQL examples |
+| Foreign-key-aware schema linking | Intent-based table selection and BFS traversal of the retail foreign-key graph |
 
-### Implemented Frontend Features
+QueryMind AI adapts these ideas to a synthetic Indian retail dataset and adds its own application-specific security controls, evaluation framework, interactive analytical interface and cloud deployment. This is an independent, research-inspired project, not an official FLINT implementation or a reproduction of its financial benchmark. Vedant Giri is the author of QueryMind AI, not a co-author of the cited research paper. The benchmark figures in this README are QueryMind AI's own measured results and should not be interpreted as FLINT's results or a direct comparison with them.
 
-- Responsive application shell and collapsible sidebar.
-- Natural-language query composer.
-- Baseline, RAG and Enhanced architecture selection.
-- Backend health monitoring through manual refresh.
-- Request cancellation and duplicate submission protection.
-- Dynamic database result tables and pagination.
-- Indian numerical formatting with decimal preservation.
-- CSV export with basic formula injection mitigation.
-- Generated and validated SQL inspection.
-- SQL syntax highlighting and clipboard copying.
-- Automatic bar, line and optional pie-chart selection.
-- Lazy-loaded Recharts visualisation.
-- Entity resolution and retrieval explainability.
-- Token usage and backend performance telemetry.
-- Schema optimisation statistics.
-- Interactive full-database schema explorer.
-- Query-specific selected-schema visualisation.
-- Execution-guided SQL correction telemetry.
-- Browser-local query history.
-- Live three-architecture performance comparison.
+### Cite the original paper (BibTeX)
 
-### API Endpoints
+```bibtex
+@inproceedings{sehanobish-etal-2026-benchmarks,
+  title = {From Benchmarks to Production: A Text-to-{SQL} System for Complex Financial Data},
+  author = {Sehanobish, Arijit and Coelho, Bruno Gomes and
+            Michel, Guillaume and Zhi, Sophia and
+            Faucon-Morin, Valerie and Howell, Kristen},
+  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track},
+  editor = {Atanasova, Pepa and Haffari, Gholamreza and Wang, Minghan},
+  year = {2026},
+  month = oct,
+  address = {Budapest, Hungary},
+  publisher = {Association for Computational Linguistics},
+  pages = {699--719},
+  url = {https://aclanthology.org/2026.emnlp-industry.42/}
+}
+```
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | / | Application information |
-| GET | /health | Database connectivity |
-| GET | /schema | Database schema metadata |
-| POST | /query | Natural-language query execution |
+The original authors are gratefully acknowledged for the research that motivated this project.
 
-### Schema Visualisation
-
-The frontend retrieves actual table definitions, primary
-keys and foreign-key relationships through a dedicated
-schema metadata endpoint.
-
-A lightweight SVG graph uses breadth-first traversal
-to arrange related database tables into levels.
-
-The Enhanced query result additionally visualises its
-selected schema and intermediate bridge tables.
-
-The selected schema graph represents generation context,
-not necessarily the joins used by the final SQL.
-
-### Day 5 Preliminary Benchmark
-
-Question:
-UP mein 2025 mein total sales kitni hui?
-
-| Architecture | Latency | Generation tokens | Schema tables |
-|---|---:|---:|---:|
-| Baseline | 1.83 s | 1803 | 9 |
-| RAG | 2.29 s | 3237 | 9 |
-| Enhanced | 11.05 s | 2376 | 5 |
-
-All three architectures reported successful execution.
-
-Enhanced reduced schema table count by 44.44%
-and generation tokens by 26.60% compared with RAG.
-
-These are individual experimental measurements,
-not average performance or formal accuracy results.
-
-Independent correctness evaluation and latency
-investigation are planned for Day 6.
-
-### Frontend Setup
-
-From the repository root:
-
-    cd frontend
-    npm install
-    cp .env.example .env.local
-    npm run dev
-
-The frontend expects FastAPI to be running on
-http://127.0.0.1:8000.
-
-### Frontend Verification
-
-    npm test
-    npm run lint
-    npm run build
-
-### Current Limitations
-
-- The Indian retail dataset is synthetic.
-- Query history is stored locally in the browser.
-- Browser cancellation does not guarantee backend cancellation.
-- SQL generation remains subject to a conservative allowlist.
-- Charts support a limited set of result structures.
-- Chart rendering uses JavaScript numerical precision.
-- Generation tokens exclude embedding token usage.
-- Successful SQL execution does not establish answer correctness.
-- Public deployment and production security hardening
-  are not yet complete.
-
-### Development Progress
-
-- [x] Day 1: Database and project foundation
-- [x] Day 2: Baseline Text-to-SQL and SQL security
-- [x] Day 3: Vector retrieval and RAG architecture
-- [x] Day 4: Entity linking, selective schema and SQL correction
-- [ ] Day 5: Frontend workspace — final verification
-- [ ] Day 6: Evaluation, reliability and security hardening
-- [ ] Day 7: Deployment, documentation and portfolio preparation
-
-
-## Performance and Reliability
-
-QueryMind AI implements a thread-safe in-memory
-TTL/LRU cache for database schema metadata and
-entity catalogue lookups.
-
-### Local Performance Benchmarks
-
-| Component | Uncached | Warm Cache | Reduction |
-|---|---:|---:|---:|
-| Schema extraction | 25.3145 ms | 0.0711 ms | 99.72% |
-| Entity catalogue | 2.0725 ms | 0.4023 ms | 80.59% |
-
-Schema extraction achieved a 356.23x speedup,
-while entity catalogue lookup achieved a 5.15x
-speedup in local microbenchmarks.
-
-These measurements represent individual metadata
-operations, not end-to-end AI query latency.
-
-### Reliability
-
-- Bounded Gemini API retries.
-- Exponential backoff with jitter.
-- Configurable generation model fallback.
-- HTTP request timeouts.
-- Sanitized error logging.
-- PostgreSQL connection pooling.
-
-### Security
-
-- SQLGlot AST-based SQL validation.
-- Restricted SELECT query structures.
-- Separate read-only PostgreSQL roles.
-- Schema and table allowlists.
-- Maximum 200 result rows.
-- Database execution timeouts.
-- Optional sliding-window rate limiting.
-- Concurrent query protection.
-
-### Evaluation Framework
-
-An independent evaluation dataset contains
-20 questions across three architectures:
-
-- Baseline Text-to-SQL
-- RAG-assisted Text-to-SQL
-- Enhanced Text-to-SQL
-
-The framework supports 60 planned experiments,
-verified SQL reference answers, result comparison,
-token measurement and latency analysis.
-
-Final comparative evaluation is pending.
-
-### Testing and Containerization
-
-- 161 backend automated tests passed.
-- Dockerized FastAPI backend.
-- Non-root container execution.
-- PostgreSQL and pgvector integration.
-- Configurable CORS and database TLS.
-- Docker health checks.
-
-See docs/SECURITY.md and docs/DEPLOYMENT.md
-for implementation details and limitations.
-
-
-<div align="center">
-
-**QueryMind AI — Day 5 backend milestone**
-
-</div>
+Further reading: [Text-to-SQL design](docs/TEXT_TO_SQL.md) · [RAG design](docs/RAG_ARCHITECTURE.md) · [Enhanced architecture](docs/ENHANCED_ARCHITECTURE.md) · [Development log](DEVLOG.md) · [Deployment notes](docs/DEPLOYMENT.md).

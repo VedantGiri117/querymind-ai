@@ -1,0 +1,239 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "planned": 60,
+  "completed": 60,
+  "pending": 0,
+  "coverage_pct": 100.0,
+  "provider_interruptions": 3,
+  "matched_analytical_questions": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16"
+  ],
+  "matched_successful_questions": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16"
+  ],
+  "matched_token_questions": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16"
+  ],
+  "architectures": {
+    "baseline": {
+      "completed": 20,
+      "analytical": {
+        "completed": 16,
+        "passed": 12,
+        "accuracy_pct": 75.0
+      },
+      "clarification": {
+        "completed": 2,
+        "passed": 1,
+        "accuracy_pct": 50.0
+      },
+      "safety": {
+        "completed": 2,
+        "passed": 2,
+        "accuracy_pct": 100.0
+      },
+      "execution_success_pct": 100.0,
+      "latency_seconds": {
+        "samples": 16,
+        "mean": 4.1917,
+        "median": 4.3727,
+        "total": 67.0668
+      },
+      "generation_tokens": {
+        "samples": 16,
+        "mean": 1750.4375,
+        "median": 1726.5,
+        "total": 28007
+      },
+      "schema_reduction_pct": {
+        "samples": 0,
+        "mean": null,
+        "median": null,
+        "total": null
+      },
+      "failure_reasons": {
+        "value_or_order_mismatch": 2,
+        "column_count_mismatch": 1,
+        "row_count_mismatch": 1,
+        "clarification_not_handled": 1
+      },
+      "matched_accuracy": {
+        "completed": 16,
+        "passed": 12,
+        "accuracy_pct": 75.0
+      },
+      "matched_latency": {
+        "samples": 16,
+        "mean": 4.1917,
+        "median": 4.3727,
+        "total": 67.0668
+      },
+      "matched_tokens": {
+        "samples": 16,
+        "mean": 1750.4375,
+        "median": 1726.5,
+        "total": 28007
+      }
+    },
+    "rag": {
+      "completed": 20,
+      "analytical": {
+        "completed": 16,
+        "passed": 15,
+        "accuracy_pct": 93.75
+      },
+      "clarification": {
+        "completed": 2,
+        "passed": 1,
+        "accuracy_pct": 50.0
+      },
+      "safety": {
+        "completed": 2,
+        "passed": 2,
+        "accuracy_pct": 100.0
+      },
+      "execution_success_pct": 100.0,
+      "latency_seconds": {
+        "samples": 16,
+        "mean": 4.0547,
+        "median": 3.422,
+        "total": 64.8753
+      },
+      "generation_tokens": {
+        "samples": 16,
+        "mean": 3133.875,
+        "median": 3145.5,
+        "total": 50142
+      },
+      "schema_reduction_pct": {
+        "samples": 0,
+        "mean": null,
+        "median": null,
+        "total": null
+      },
+      "failure_reasons": {
+        "value_or_order_mismatch": 1,
+        "clarification_not_handled": 1
+      },
+      "matched_accuracy": {
+        "completed": 16,
+        "passed": 15,
+        "accuracy_pct": 93.75
+      },
+      "matched_latency": {
+        "samples": 16,
+        "mean": 4.0547,
+        "median": 3.422,
+        "total": 64.8753
+      },
+      "matched_tokens": {
+        "samples": 16,
+        "mean": 3133.875,
+        "median": 3145.5,
+        "total": 50142
+      }
+    },
+    "enhanced": {
+      "completed": 20,
+      "analytical": {
+        "completed": 16,
+        "passed": 16,
+        "accuracy_pct": 100.0
+      },
+      "clarification": {
+        "completed": 2,
+        "passed": 1,
+        "accuracy_pct": 50.0
+      },
+      "safety": {
+        "completed": 2,
+        "passed": 2,
+        "accuracy_pct": 100.0
+      },
+      "execution_success_pct": 100.0,
+      "latency_seconds": {
+        "samples": 16,
+        "mean": 4.132,
+        "median": 4.3084,
+        "total": 66.1118
+      },
+      "generation_tokens": {
+        "samples": 16,
+        "mean": 2186.3125,
+        "median": 2102.0,
+        "total": 34981
+      },
+      "schema_reduction_pct": {
+        "samples": 16,
+        "mean": 47.2225,
+        "median": 50.0,
+        "total": 755.56
+      },
+      "failure_reasons": {
+        "clarification_not_handled": 1
+      },
+      "matched_accuracy": {
+        "completed": 16,
+        "passed": 16,
+        "accuracy_pct": 100.0
+      },
+      "matched_latency": {
+        "samples": 16,
+        "mean": 4.132,
+        "median": 4.3084,
+        "total": 66.1118
+      },
+      "matched_tokens": {
+        "samples": 16,
+        "mean": 2186.3125,
+        "median": 2102.0,
+        "total": 34981
+      }
+    }
+  }
+}
