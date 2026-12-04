@@ -190,3 +190,57 @@ be established through held-out evaluation.
 - Entity and schema-linking visualizations.
 - Performance metrics dashboard.
 - Frontend and backend integration.
+
+
+## Day 5 — Frontend Engineering
+
+Date: 4 December 2026
+
+### Completed Implementation
+
+- Step 41: React, TypeScript, Vite and Tailwind foundation.
+- Step 42: shadcn/ui Nova components and custom theme.
+- Step 43: FastAPI integration, CORS and typed API client.
+- Step 44: Responsive application shell and navigation.
+- Step 45: Functional query execution and request lifecycle.
+- Step 46: Result tables, CSV export and SQL inspector.
+- Step 47: Recharts and deterministic chart selection.
+- Step 48: AI explainability and execution telemetry.
+- Step 49: Persistent history and architecture benchmarks.
+- Step 50: Schema visualisation and regression testing.
+
+### Engineering Decisions
+
+- Retained the graphite, charcoal and orange design system.
+- Used native Fetch instead of introducing Axios.
+- Used localStorage for demonstration query history.
+- Used SVG and BFS for schema visualisation.
+- Enabled model fallback during regular queries.
+- Disabled model fallback during controlled comparisons.
+- Preserved PostgreSQL decimal strings for precise results.
+- Lazy-loaded the charting library.
+- Retained the backend SQL validation policy.
+
+### Preliminary Results
+
+For the Uttar Pradesh 2025 revenue question:
+
+Baseline: 1.83 seconds, 1803 generation tokens.
+RAG: 2.29 seconds, 3237 generation tokens.
+Enhanced: 11.05 seconds, 2376 generation tokens.
+
+Enhanced schema reduction: 44.44%.
+Enhanced generation token reduction vs RAG: 26.60%.
+
+These measurements represent one comparison run.
+Formal correctness and latency evaluation remain pending.
+
+### Day 6 Priorities
+
+- Independent reference-answer evaluation.
+- Architecture accuracy comparison.
+- Latency profiling and optimisation.
+- Additional SQL security and adversarial tests.
+- Provider failure handling and rate limiting.
+- Review CSV ingestion and dataset expansion scope.
+- Deployment readiness and production configuration.

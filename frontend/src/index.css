@@ -1,0 +1,287 @@
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================
+   QUERYMIND AI — DESIGN SYSTEM
+   60% Calm / 30% Support / 10% Accent
+   ========================================= */
+
+/* Light theme — available for future toggle */
+
+:root {
+  color-scheme: light;
+
+  --background: #F7F6F3;
+  --foreground: #201F1E;
+
+  --card: #FFFFFF;
+  --card-foreground: #201F1E;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #201F1E;
+
+  --primary: #C2410C;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #E8E5E1;
+  --secondary-foreground: #201F1E;
+
+  --muted: #E8E5E1;
+  --muted-foreground: #66615C;
+
+  --accent: #F0E3D8;
+  --accent-foreground: #9A3412;
+
+  --destructive: #B91C1C;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #D6D1CC;
+  --input: #928B84;
+  --ring: #C2410C;
+
+  --radius: 0.375rem;
+
+  --chart-1: #C2410C;
+  --chart-2: #64748B;
+  --chart-3: #478267;
+  --chart-4: #A78B65;
+  --chart-5: #78716C;
+
+  --sidebar: #E8E5E1;
+  --sidebar-foreground: #201F1E;
+  --sidebar-primary: #C2410C;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F0E3D8;
+  --sidebar-accent-foreground: #9A3412;
+  --sidebar-border: #D6D1CC;
+  --sidebar-ring: #C2410C;
+
+  --surface-hover: #DDD9D4;
+  --brand-hover: #9A3412;
+  --brand-soft: #C2410C14;
+
+  --success: #28734D;
+  --warning: #946200;
+}
+
+/* Default dark theme */
+
+.dark {
+  color-scheme: dark;
+
+  /* Calm — 60% */
+
+  --background: #101112;
+  --foreground: #F0EEEB;
+
+  /* Support — 30% */
+
+  --card: #262524;
+  --card-foreground: #F0EEEB;
+
+  --popover: #262524;
+  --popover-foreground: #F0EEEB;
+
+  --secondary: #262524;
+  --secondary-foreground: #F0EEEB;
+
+  --muted: #262524;
+  --muted-foreground: #A09E99;
+
+  /* Accent — 10% */
+
+  --primary: #F97316;
+  --primary-foreground: #101112;
+
+  --accent: #38271C;
+  --accent-foreground: #F97316;
+
+  /* Semantic colours */
+
+  --destructive: #E57373;
+  --destructive-foreground: #101112;
+
+  --border: #34312E;
+  --input: #77716A;
+  --ring: #F97316;
+
+  /* Chart colours */
+
+  --chart-1: #F97316;
+  --chart-2: #94A3B8;
+  --chart-3: #79AE91;
+  --chart-4: #C2A27A;
+  --chart-5: #78716C;
+
+  /* Sidebar */
+
+  --sidebar: #262524;
+  --sidebar-foreground: #F0EEEB;
+  --sidebar-primary: #F97316;
+  --sidebar-primary-foreground: #101112;
+  --sidebar-accent: #38271C;
+  --sidebar-accent-foreground: #F97316;
+  --sidebar-border: #34312E;
+  --sidebar-ring: #F97316;
+
+  /* QueryMind-specific tokens */
+
+  --surface-hover: #302E2C;
+  --brand-hover: #EA580C;
+  --brand-soft: #F973161A;
+
+  --success: #79AE91;
+  --warning: #E5B567;
+}
+
+/* Tailwind utility mappings */
+
+@theme inline {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-heading: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+
+  /* Standard shadcn tokens */
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* QueryMind custom aliases */
+
+  --color-canvas: var(--background);
+  --color-surface: var(--secondary);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--border);
+
+  --color-brand: var(--primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-success: var(--success);
+  --color-error: var(--destructive);
+  --color-warning: var(--warning);
+
+  /* Charts */
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Compact corner radius */
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Application-wide styling */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--input);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

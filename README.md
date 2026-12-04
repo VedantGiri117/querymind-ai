@@ -600,12 +600,148 @@ Relevant technology documentation: [FastAPI](https://fastapi.tiangolo.com/), [Po
 
 Further project documentation: [Dataset](docs/DATASET.md), [Text-to-SQL](docs/TEXT_TO_SQL.md), [RAG architecture](docs/RAG_ARCHITECTURE.md), [Enhanced architecture](docs/ENHANCED_ARCHITECTURE.md), [Development log](DEVLOG.md).
 
----
+ 
+## Day 5 — Frontend Engineering and Analytical Workspace
+
+QueryMind AI provides a responsive analytical workspace
+for interacting with its Text-to-SQL architectures.
+
+### Frontend Technology Stack
+
+- React and TypeScript
+- Vite
+- Tailwind CSS v4
+- shadcn/ui with Radix Nova
+- Lucide React
+- Recharts
+- Geist and JetBrains Mono
+- Fetch API
+- Browser localStorage
+
+### Design System
+
+The application follows a restrained 60–30–10 colour
+distribution.
+
+| Role | Colour |
+|---|---|
+| Calm — Graphite | #101112 |
+| Support — Warm charcoal | #262524 |
+| Accent — Vibrant orange | #F97316 |
+
+### Implemented Frontend Features
+
+- Responsive application shell and collapsible sidebar.
+- Natural-language query composer.
+- Baseline, RAG and Enhanced architecture selection.
+- Backend health monitoring through manual refresh.
+- Request cancellation and duplicate submission protection.
+- Dynamic database result tables and pagination.
+- Indian numerical formatting with decimal preservation.
+- CSV export with basic formula injection mitigation.
+- Generated and validated SQL inspection.
+- SQL syntax highlighting and clipboard copying.
+- Automatic bar, line and optional pie-chart selection.
+- Lazy-loaded Recharts visualisation.
+- Entity resolution and retrieval explainability.
+- Token usage and backend performance telemetry.
+- Schema optimisation statistics.
+- Interactive full-database schema explorer.
+- Query-specific selected-schema visualisation.
+- Execution-guided SQL correction telemetry.
+- Browser-local query history.
+- Live three-architecture performance comparison.
+
+### API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | / | Application information |
+| GET | /health | Database connectivity |
+| GET | /schema | Database schema metadata |
+| POST | /query | Natural-language query execution |
+
+### Schema Visualisation
+
+The frontend retrieves actual table definitions, primary
+keys and foreign-key relationships through a dedicated
+schema metadata endpoint.
+
+A lightweight SVG graph uses breadth-first traversal
+to arrange related database tables into levels.
+
+The Enhanced query result additionally visualises its
+selected schema and intermediate bridge tables.
+
+The selected schema graph represents generation context,
+not necessarily the joins used by the final SQL.
+
+### Day 5 Preliminary Benchmark
+
+Question:
+UP mein 2025 mein total sales kitni hui?
+
+| Architecture | Latency | Generation tokens | Schema tables |
+|---|---:|---:|---:|
+| Baseline | 1.83 s | 1803 | 9 |
+| RAG | 2.29 s | 3237 | 9 |
+| Enhanced | 11.05 s | 2376 | 5 |
+
+All three architectures reported successful execution.
+
+Enhanced reduced schema table count by 44.44%
+and generation tokens by 26.60% compared with RAG.
+
+These are individual experimental measurements,
+not average performance or formal accuracy results.
+
+Independent correctness evaluation and latency
+investigation are planned for Day 6.
+
+### Frontend Setup
+
+From the repository root:
+
+    cd frontend
+    npm install
+    cp .env.example .env.local
+    npm run dev
+
+The frontend expects FastAPI to be running on
+http://127.0.0.1:8000.
+
+### Frontend Verification
+
+    npm test
+    npm run lint
+    npm run build
+
+### Current Limitations
+
+- The Indian retail dataset is synthetic.
+- Query history is stored locally in the browser.
+- Browser cancellation does not guarantee backend cancellation.
+- SQL generation remains subject to a conservative allowlist.
+- Charts support a limited set of result structures.
+- Chart rendering uses JavaScript numerical precision.
+- Generation tokens exclude embedding token usage.
+- Successful SQL execution does not establish answer correctness.
+- Public deployment and production security hardening
+  are not yet complete.
+
+### Development Progress
+
+- [x] Day 1: Database and project foundation
+- [x] Day 2: Baseline Text-to-SQL and SQL security
+- [x] Day 3: Vector retrieval and RAG architecture
+- [x] Day 4: Entity linking, selective schema and SQL correction
+- [ ] Day 5: Frontend workspace — final verification
+- [ ] Day 6: Evaluation, reliability and security hardening
+- [ ] Day 7: Deployment, documentation and portfolio preparation
+
 
 <div align="center">
 
-**QueryMind AI — Day 4 backend milestone**
-
-Research-inspired AI engineering · Python backend · Database systems · Applied DSA
+**QueryMind AI — Day 5 backend milestone**
 
 </div>

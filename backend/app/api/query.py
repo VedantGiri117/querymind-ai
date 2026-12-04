@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import APIRouter, HTTPException
 from google.genai.errors import APIError
 from pydantic import ValidationError
@@ -9,6 +11,8 @@ from app.services.enhanced_pipeline import run_enhanced_query
 from app.services.query_pipeline import run_query
 from app.services.rag_pipeline import run_rag_query
 from app.services.sql_executor import SQLExecutionError
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["Query Intelligence"])
 
@@ -93,6 +97,11 @@ def query_database(request: QueryRequest) -> dict:
         ) from exc
 
     except APIError as exc:
+        logger.warning(
+            "Gemini API failure: code=%s, mode=%s",
+            exc.code,
+            request.mode,
+        )
         status_code = 503 if exc.code in (429, 500, 503, 504) else 502
 
         raise HTTPException(
