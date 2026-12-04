@@ -1,0 +1,211 @@
+{
+  "manifest": {
+    "dataset_version": "1.0.0",
+    "dataset_sha256": "75c2d112a0a719fb4b8490ee2c3bf78d19afd587faa744523f63179f0d203457",
+    "reference_sha256": "87c31751601a36f8379c89fc84b92d34f2941133d6d397b80dd3aabcc22f6eb7",
+    "backend_source_sha256": "0430fb29a701a82f0fb057e00e7aa8607aecfb221ea25445715cca6b2567bf2a",
+    "generation_model": "gemini-3.5-flash-lite",
+    "allow_fallback": false,
+    "execution_order": [
+      "baseline",
+      "rag",
+      "enhanced"
+    ],
+    "question_count": 20,
+    "planned_executions": 60
+  },
+  "created_at": "2026-12-04T12:22:39.294621+00:00",
+  "updated_at": "2026-12-04T12:23:50.039932+00:00",
+  "records": {
+    "Q01:baseline": {
+      "question_id": "Q01",
+      "question": "How many orders placed during calendar year 2024 have a returned status?",
+      "difficulty": "easy",
+      "language": "english",
+      "category": "filtered_aggregation",
+      "mode": "baseline",
+      "expected_status": "success",
+      "started_at": "2026-12-04T12:23:09.224072+00:00",
+      "outcome": "success",
+      "passed": true,
+      "comparison": {
+        "passed": true,
+        "reason": "result_match",
+        "column_mapping": {
+          "returned_orders": "count"
+        }
+      },
+      "execution_success": true,
+      "response": {
+        "question": "How many orders placed during calendar year 2024 have a returned status?",
+        "status": "success",
+        "sql": "SELECT COUNT(*) FROM retail.orders WHERE order_status = 'returned' AND order_date >= '2024-01-01' AND order_date <= '2024-12-31'",
+        "explanation": "Calculates the total count of orders placed in the calendar year 2024 that have a returned status.",
+        "model": "gemini-3.5-flash-lite",
+        "fallback_used": false,
+        "latency_seconds": 1.538,
+        "input_tokens": 1570,
+        "output_tokens": 95,
+        "total_tokens": 1665,
+        "execution": {
+          "validated_sql": "SELECT COUNT(*) FROM retail.orders WHERE order_status = 'returned' AND order_date >= '2024-01-01' AND order_date <= '2024-12-31' LIMIT 200",
+          "columns": [
+            "count"
+          ],
+          "rows": [
+            {
+              "count": 119
+            }
+          ],
+          "row_count": 1,
+          "row_limit": 200,
+          "execution_seconds": 0.005
+        },
+        "total_seconds": 1.6265
+      },
+      "error": null,
+      "wall_seconds": 1.626577,
+      "finished_at": "2026-12-04T12:23:10.850661+00:00"
+    },
+    "Q01:rag": {
+      "question_id": "Q01",
+      "question": "How many orders placed during calendar year 2024 have a returned status?",
+      "difficulty": "easy",
+      "language": "english",
+      "category": "filtered_aggregation",
+      "mode": "rag",
+      "expected_status": "success",
+      "started_at": "2026-12-04T12:23:12.856290+00:00",
+      "outcome": "success",
+      "passed": true,
+      "comparison": {
+        "passed": true,
+        "reason": "result_match",
+        "column_mapping": {
+          "returned_orders": "value"
+        }
+      },
+      "execution_success": true,
+      "response": {
+        "mode": "rag",
+        "question": "How many orders placed during calendar year 2024 have a returned status?",
+        "status": "success",
+        "sql": "SELECT COUNT(*) AS value FROM retail.orders WHERE order_status = 'returned' AND order_date >= '2024-01-01' AND order_date <= '2024-12-31'",
+        "explanation": "Counts the number of orders placed in calendar year 2024 that have an order status of returned.",
+        "model": "gemini-3.5-flash-lite",
+        "fallback_used": false,
+        "latency_seconds": 5.387,
+        "input_tokens": 2902,
+        "output_tokens": 97,
+        "total_tokens": 2999,
+        "prompt_characters": 10602,
+        "schema_seconds": 0.0626,
+        "retrieval": {
+          "embedding_model": "gemini-embedding-001",
+          "embedding_requests": 1,
+          "embedding_dimensions": 768,
+          "knowledge_count": 5,
+          "examples_count": 3,
+          "embedding_seconds": 0.7872,
+          "retrieval_seconds": 0.0249,
+          "total_seconds": 0.8121,
+          "documents": [
+            {
+              "document_key": "table.orders",
+              "document_type": "table_description",
+              "title": "Customer orders",
+              "similarity": 0.693089
+            },
+            {
+              "document_key": "rule.recognised_revenue",
+              "document_type": "business_rule",
+              "title": "Recognised sales revenue",
+              "similarity": 0.67895
+            },
+            {
+              "document_key": "rule.product_revenue",
+              "document_type": "business_rule",
+              "title": "Product and category sales revenue",
+              "similarity": 0.660491
+            },
+            {
+              "document_key": "rule.sales_volume",
+              "document_type": "business_rule",
+              "title": "Sales volume and order counts",
+              "similarity": 0.654605
+            },
+            {
+              "document_key": "rule.time_period",
+              "document_type": "business_rule",
+              "title": "Calendar year and Indian financial year",
+              "similarity": 0.647844
+            },
+            {
+              "document_key": "example.order_count",
+              "document_type": "sql_example",
+              "title": "Count all orders",
+              "similarity": 0.713118
+            },
+            {
+              "document_key": "example.category_volume",
+              "document_type": "sql_example",
+              "title": "Top categories by units sold",
+              "similarity": 0.669353
+            },
+            {
+              "document_key": "example.upi_orders",
+              "document_type": "sql_example",
+              "title": "Count completed UPI orders",
+              "similarity": 0.665492
+            }
+          ]
+        },
+        "generation_pipeline_seconds": 6.263,
+        "execution": {
+          "validated_sql": "SELECT COUNT(*) AS value FROM retail.orders WHERE order_status = 'returned' AND order_date >= '2024-01-01' AND order_date <= '2024-12-31' LIMIT 200",
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            {
+              "value": 119
+            }
+          ],
+          "row_count": 1,
+          "row_limit": 200,
+          "execution_seconds": 0.0186
+        },
+        "total_seconds": 6.2842
+      },
+      "error": null,
+      "wall_seconds": 6.284385,
+      "finished_at": "2026-12-04T12:23:19.140737+00:00"
+    }
+  },
+  "interruptions": [
+    {
+      "question_id": "Q01",
+      "mode": "baseline",
+      "timestamp": "2026-12-04T12:22:46.030776+00:00",
+      "error": "ServerError",
+      "provider_status": "503",
+      "wall_seconds": 6.736147
+    },
+    {
+      "question_id": "Q01",
+      "mode": "enhanced",
+      "timestamp": "2026-12-04T12:23:28.027072+00:00",
+      "error": "ServerError",
+      "provider_status": "503",
+      "wall_seconds": 6.88062
+    },
+    {
+      "question_id": "Q01",
+      "mode": "enhanced",
+      "timestamp": "2026-12-04T12:23:50.039656+00:00",
+      "error": "ServerError",
+      "provider_status": "503",
+      "wall_seconds": 6.913027
+    }
+  ]
+}
