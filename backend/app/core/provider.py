@@ -55,11 +55,35 @@ def provider_client(
             yield client
 
     except APIError as exc:
+        message = str(exc).lower()
+
+        if "location is not supported" in message:
+            reason = "UNSUPPORTED_LOCATION"
+        elif "api key" in message and (
+            "not valid" in message
+            or "invalid" in message
+            or "expired" in message
+        ):
+            reason = "INVALID_API_KEY"
+        elif "billing" in message:
+            reason = "BILLING_REQUIRED"
+        elif "quota" in message:
+            reason = "QUOTA_EXCEEDED"
+        elif "permission" in message:
+            reason = "PERMISSION_DENIED"
+        elif "failed_precondition" in message:
+            reason = "FAILED_PRECONDITION"
+        elif "invalid_argument" in message:
+            reason = "INVALID_ARGUMENT"
+        else:
+            reason = "UNCLASSIFIED"
+
         logger.warning(
-            "Provider API failure: operation=%s model=%s status=%s",
+            "Provider API failure: operation=%s model=%s status=%s reason=%s",
             operation,
             model,
             exc.code,
+            reason,
         )
 
         raise
