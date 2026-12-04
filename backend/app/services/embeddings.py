@@ -1,10 +1,10 @@
 from math import isfinite, sqrt
 from typing import Literal
 
-from google import genai
 from google.genai import types
 
 from app.core.config import settings
+from app.core.provider import provider_client
 
 EmbeddingTask = Literal[
     "RETRIEVAL_DOCUMENT",
@@ -35,7 +35,10 @@ def generate_embedding(
     if not content:
         raise ValueError("Embedding content cannot be empty.")
 
-    with genai.Client(api_key=settings.gemini_api_key.get_secret_value()) as client:
+    with provider_client(
+        operation="embedding",
+        model=settings.gemini_embedding_model,
+    ) as client:
         response = client.models.embed_content(
             model=settings.gemini_embedding_model,
             contents=content,

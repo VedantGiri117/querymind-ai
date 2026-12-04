@@ -3,6 +3,7 @@ from collections import Counter
 
 from sqlalchemy import text
 
+from app.core.cache import ttl_cache
 from app.db.readonly import readonly_engine
 
 ENTITY_TYPES = {
@@ -82,6 +83,7 @@ def normalize_entity_text(value: str) -> str:
     return " ".join(normalized.casefold().split())
 
 
+@ttl_cache(ttl_seconds=60, maxsize=8)
 def get_entity_catalog() -> list[dict]:
     with readonly_engine.connect() as conn:
         conn.exec_driver_sql("SET TRANSACTION READ ONLY")

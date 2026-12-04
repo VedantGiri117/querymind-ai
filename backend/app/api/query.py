@@ -1,11 +1,13 @@
 import logging
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from google.genai.errors import APIError
+from httpx import TimeoutException, TransportError
 from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.models.query import QueryRequest
+from app.security.request_guard import protect_query
 from app.security.sql_validator import SQLValidationError
 from app.services.enhanced_pipeline import run_enhanced_query
 from app.services.query_pipeline import run_query
@@ -46,7 +48,10 @@ def build_answer(result: dict) -> str:
     )
 
 
-@router.post("/query")
+@router.post(
+    "/query",
+    dependencies=[Depends(protect_query)],
+)
 def query_database(request: QueryRequest) -> dict:
     try:
         if request.mode == "enhanced":
@@ -96,13 +101,37 @@ def query_database(request: QueryRequest) -> dict:
             detail="Database temporarily unavailable.",
         ) from exc
 
+    except TimeoutException as exc:
+        logger.warning(
+            "AI service timeout: mode=%s",
+            request.mode,
+        )
+
+        raise HTTPException(
+            status_code=504,
+            detail="AI service timed out. Please try again.",
+        ) from exc
+
+    except TransportError as exc:
+        logger.warning(
+            "AI transport failure: mode=%s error=%s",
+            request.mode,
+            type(exc).__name__,
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="Unable to connect to the AI service.",
+        ) from exc
+
     except APIError as exc:
         logger.warning(
             "Gemini API failure: code=%s, mode=%s",
             exc.code,
             request.mode,
         )
-        status_code = 503 if exc.code in (429, 500, 503, 504) else 502
+
+        status_code = 503 if exc.code in (429, 500, 502, 503, 504) else 502
 
         raise HTTPException(
             status_code=status_code,

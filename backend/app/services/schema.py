@@ -1,10 +1,12 @@
 from sqlalchemy import inspect
 
+from app.core.cache import ttl_cache
 from app.db.readonly import readonly_engine
 
 ALLOWED_SCHEMAS = {"retail"}
 
 
+@ttl_cache(ttl_seconds=300, maxsize=8)
 def extract_schema(schema_name: str = "retail") -> dict:
     if schema_name not in ALLOWED_SCHEMAS:
         raise ValueError("Schema is not allowed.")

@@ -8,7 +8,15 @@ engine = create_engine(
     pool_size=5,
     max_overflow=5,
     pool_timeout=5,
-    connect_args={"connect_timeout": 5},
+    connect_args={
+        "connect_timeout": 5,
+        "sslmode": settings.postgres_sslmode,
+        **(
+            {"sslrootcert": settings.postgres_sslrootcert}
+            if settings.postgres_sslrootcert
+            else {}
+        ),
+    },
 )
 
 

@@ -8,7 +8,15 @@ readonly_engine = create_engine(
     pool_size=3,
     max_overflow=2,
     pool_timeout=5,
-    connect_args={"connect_timeout": 5},
+    connect_args={
+        "connect_timeout": 5,
+        "sslmode": settings.postgres_sslmode,
+        **(
+            {"sslrootcert": settings.postgres_sslrootcert}
+            if settings.postgres_sslrootcert
+            else {}
+        ),
+    },
 )
 
 

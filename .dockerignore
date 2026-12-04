@@ -1,0 +1,42 @@
+
+# Git
+.git
+.gitignore
+
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Python caches
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.ruff_cache
+
+# Local environments
+.venv
+venv
+env
+.conda
+
+# Frontend
+frontend
+
+# Evaluation artifacts
+evaluation
+
+# Development and documentation
+.vscode
+docs
+backend/tests
+data
+
+# Operating system files
+.DS_Store
+**/.DS_Store
+
+# Logs
+*.log

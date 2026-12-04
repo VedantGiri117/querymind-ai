@@ -244,3 +244,62 @@ Formal correctness and latency evaluation remain pending.
 - Provider failure handling and rate limiting.
 - Review CSV ingestion and dataset expansion scope.
 - Deployment readiness and production configuration.
+
+
+
+### Backend metadata caching
+
+Implemented a thread-safe, bounded TTL/LRU cache with
+defensive copying and monotonic expiry.
+
+Local PostgreSQL microbenchmarks:
+
+| Component | Uncached median | Cached median | Reduction |
+|---|---:|---:|---:|
+| Schema extraction | 25.3145 ms | 0.0711 ms | 99.72% |
+| Entity catalogue | 2.0725 ms | 0.4023 ms | 80.59% |
+
+Schema extraction achieved a 356.23x speedup.
+Entity catalogue lookup achieved a 5.15x speedup.
+
+Each benchmark used 10 uncached calls and 100 warm
+cache calls. Both passed result-equivalence checks.
+
+These measurements apply to individual metadata
+functions, not end-to-end AI response latency.
+
+All 143 backend tests passed after cache integration.
+
+
+## Day 6 — Evaluation, Optimization and Reliability
+
+### Completed
+
+- Created an independent 20-question evaluation dataset.
+- Generated 16 verified analytical reference answers.
+- Implemented a resumable evaluation framework.
+- Implemented schema and entity catalogue caching.
+- Measured local metadata performance improvements.
+- Added bounded provider retries and model fallback.
+- Added API rate limiting and concurrency protection.
+- Strengthened SQL AST and query structure validation.
+- Verified restricted PostgreSQL database privileges.
+- Passed 161 backend automated tests.
+- Containerized the FastAPI backend using Docker.
+- Verified frontend rendering and backend connectivity.
+- Created security and deployment documentation.
+
+### Development Challenges Resolved
+
+- Missing Pydantic configuration field.
+- Missing HTTPX runtime dependency in Docker.
+- Duplicate Vite development process.
+- Incorrect frontend environment file location.
+- Frontend and backend port configuration.
+
+### Deferred
+
+- Complete comparative evaluation and accuracy report.
+- Cloud deployment.
+- Authentication and tenant isolation.
+- Private dataset uploads.

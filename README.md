@@ -740,6 +740,74 @@ http://127.0.0.1:8000.
 - [ ] Day 7: Deployment, documentation and portfolio preparation
 
 
+## Performance and Reliability
+
+QueryMind AI implements a thread-safe in-memory
+TTL/LRU cache for database schema metadata and
+entity catalogue lookups.
+
+### Local Performance Benchmarks
+
+| Component | Uncached | Warm Cache | Reduction |
+|---|---:|---:|---:|
+| Schema extraction | 25.3145 ms | 0.0711 ms | 99.72% |
+| Entity catalogue | 2.0725 ms | 0.4023 ms | 80.59% |
+
+Schema extraction achieved a 356.23x speedup,
+while entity catalogue lookup achieved a 5.15x
+speedup in local microbenchmarks.
+
+These measurements represent individual metadata
+operations, not end-to-end AI query latency.
+
+### Reliability
+
+- Bounded Gemini API retries.
+- Exponential backoff with jitter.
+- Configurable generation model fallback.
+- HTTP request timeouts.
+- Sanitized error logging.
+- PostgreSQL connection pooling.
+
+### Security
+
+- SQLGlot AST-based SQL validation.
+- Restricted SELECT query structures.
+- Separate read-only PostgreSQL roles.
+- Schema and table allowlists.
+- Maximum 200 result rows.
+- Database execution timeouts.
+- Optional sliding-window rate limiting.
+- Concurrent query protection.
+
+### Evaluation Framework
+
+An independent evaluation dataset contains
+20 questions across three architectures:
+
+- Baseline Text-to-SQL
+- RAG-assisted Text-to-SQL
+- Enhanced Text-to-SQL
+
+The framework supports 60 planned experiments,
+verified SQL reference answers, result comparison,
+token measurement and latency analysis.
+
+Final comparative evaluation is pending.
+
+### Testing and Containerization
+
+- 161 backend automated tests passed.
+- Dockerized FastAPI backend.
+- Non-root container execution.
+- PostgreSQL and pgvector integration.
+- Configurable CORS and database TLS.
+- Docker health checks.
+
+See docs/SECURITY.md and docs/DEPLOYMENT.md
+for implementation details and limitations.
+
+
 <div align="center">
 
 **QueryMind AI — Day 5 backend milestone**
