@@ -24,6 +24,9 @@ RUN python -m pip install \
 COPY --chown=querymind:querymind \
     backend/app /app/backend/app
 
+RUN (getent group 1000 || groupadd -g 1000 render-secrets) \
+    && usermod -aG "$(getent group 1000 | cut -d: -f1)" querymind
+
 USER querymind
 
 EXPOSE 8000
