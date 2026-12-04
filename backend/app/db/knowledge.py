@@ -5,8 +5,8 @@ from app.core.config import settings
 knowledge_engine = create_engine(
     settings.knowledge_database_url,
     pool_pre_ping=True,
-    pool_size=3,
-    max_overflow=2,
+    pool_size=2,
+    max_overflow=0,
     pool_timeout=5,
     connect_args={
         "connect_timeout": 5,
